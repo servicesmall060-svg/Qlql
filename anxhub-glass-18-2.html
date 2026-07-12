@@ -1,0 +1,2481 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title id="siteTitle">AfrikaYeelen — Studio Créatif &amp; Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════════════════════
+   AfrikaYeelen — DESIGN SYSTEM
+   Identité visuelle unique et fixe (aucune ambiance alternative).
+   Palette officielle :
+     Primaire   #140BEA  (indigo électrique — CTA, marque, liens)
+     Secondaire #DCDB57  (chartreuse — accents rares, badges premium)
+     Accent     #28774D  (vert — succès, confirmation)
+     Fond clair #BFC3EA  (lavande pâle — surfaces, dégradés doux)
+     Complément #7C6D9D  (mauve — texte tertiaire, détails discrets)
+═══════════════════════════════════════════════ */
+:root{
+  /* — Marque — */
+  --a:#140BEA;               /* primaire */
+  --a2:#0C08A8;               /* primaire — variante foncée (hover/pressed/dégradés) */
+  --a-light:#4A3FF2;          /* primaire — variante claire (états secondaires) */
+  --a3:rgba(20,11,234,.09);   /* primaire — teinte pour fonds doux / badges */
+  --a3-strong:rgba(20,11,234,.16);
+
+  --secondary:#DCDB57;        /* chartreuse — accents ponctuels */
+  --secondary-deep:#8A8A22;   /* variante lisible en texte sur fond clair */
+  --gold:#C9A83E;             /* or — dérivé de la chartreuse, approfondi pour la lisibilité (étoiles, liserés premium) */
+  --gold2:#8A7A1E;            /* or foncé — dégradés, texte sur fond clair */
+  --gold-tint:rgba(201,168,62,.14);
+  --grn:#28774D;              /* vert — succès */
+  --grn-light:rgba(40,119,77,.12);
+  --muted:#7C6D9D;            /* mauve — détails discrets */
+  --muted-light:rgba(124,109,157,.14);
+  --tint:#BFC3EA;             /* lavande pâle — surfaces / dégradés */
+
+  /* — Surfaces & texte — */
+  --bg:#F6F6FC;
+  --bg2:#EEF0FB;
+  --card:#FFFFFF;
+  --text:#13132B;
+  --text2:#54546E;
+  --text3:#8C8CA6;
+  --border:#E4E5F3;
+  --border-strong:#CBCEEC;
+  --glass-hl:rgba(255,255,255,.8);
+
+  /* — Profondeur (ombres teintées marque, pour une sensation premium cohérente) — */
+  --sh:0 1px 2px rgba(20,11,234,.05),0 6px 20px rgba(20,11,234,.07);
+  --sh2:0 4px 10px rgba(20,11,234,.06),0 20px 48px rgba(20,11,234,.14);
+  --focus-ring:0 0 0 4px rgba(20,11,234,.18);
+
+  /* — Dégradés & décor — */
+  --hero-from:#EEF0FF;--hero-to:#F6F6FC;
+  --nb-bg:linear-gradient(135deg,rgba(20,11,234,.94),rgba(74,63,242,.94));
+  --mesh1:#C7CBF0;--mesh2:#BEE0CD;--mesh3:#D9D2EA;
+
+  /* — Rayons & rythme — */
+  --r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:26px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s;max-width:100vw;position:relative;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+a{text-decoration:none;color:inherit}ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:6px}
+h1,h2,h3,h4,.brand-name,.brand-sub,.pf-hero-name,.loader-name,.sprice,.det-price,.det-score,.feat-card-price,.ctval,.loyalty-pts{font-family:'Space Grotesk',system-ui,sans-serif}
+
+/* ═══════════════ IMAGES — CHARGEMENT DOUX (shimmer → fondu) ═══════════════ */
+.img-fade{opacity:0;background:linear-gradient(100deg,var(--bg2) 30%,var(--border) 50%,var(--bg2) 70%);background-size:200% 100%;animation:imgShimmer 1.3s ease-in-out infinite;transition:opacity .5s ease}
+.img-fade.img-loaded{opacity:1;animation:none;background:none}
+@keyframes imgShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ═══════════════ FLUIDITÉ GÉNÉRALE ═══════════════ */
+.svc,.hcard,.ftile,.tcard,.cat-tab,.pf-item,.bnitem,.contact-chip,.svc-show-card,.info-block,
+.seccard-glass,.admin-shortcut,.loyalty-card,.hbtn,.ibtn,.atc,.atc-locked{
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s cubic-bezier(.2,.8,.2,1),
+             border-color .22s ease,background .22s ease,opacity .22s ease;
+}
+#prodcont,#portfolioGrid,#shopReviewsGrid{transition:opacity .25s ease}
+#prodcont.switching,#portfolioGrid.switching{opacity:0}
+
+/* ═══════════════ LOADER ═══════════════ */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .5s ease,visibility .5s ease}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-brand{display:flex;flex-direction:column;align-items:center;gap:12px;animation:loaderFloat 2.6s ease-in-out infinite}
+.loader-av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;box-shadow:0 10px 30px -6px var(--a);overflow:hidden}
+.loader-av img{width:100%;height:100%;object-fit:cover}
+.loader-name{font-weight:700;font-size:1.05rem;letter-spacing:.01em;color:var(--text)}
+@keyframes loaderFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.loader-dots{display:flex;gap:9px}
+.loader-dots span{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));animation:loaderDot 1.1s ease-in-out infinite}
+.loader-dots span:nth-child(2){animation-delay:.15s}
+.loader-dots span:nth-child(3){animation-delay:.3s}
+@keyframes loaderDot{0%,80%,100%{transform:translateY(0) scale(.85);opacity:.5}40%{transform:translateY(-12px) scale(1.05);opacity:1}}
+
+/* ═══════════════ AMBIENT MESH BACKGROUND ═══════════════ */
+.mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.mesh span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform;transform:translateZ(0)}
+.mesh span:nth-child(1){width:52vmax;height:52vmax;top:-20vmax;left:-14vmax;background:var(--mesh1);animation:meshFloat1 22s ease-in-out infinite}
+.mesh span:nth-child(2){width:42vmax;height:42vmax;bottom:-16vmax;right:-12vmax;background:var(--mesh2);animation:meshFloat2 26s ease-in-out infinite}
+.mesh span:nth-child(3){width:36vmax;height:36vmax;top:35%;left:55%;background:var(--mesh3);opacity:.4;animation:meshFloat3 30s ease-in-out infinite}
+@keyframes meshFloat1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.08)}}
+@keyframes meshFloat2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vmax,-5vmax) scale(1.1)}}
+@keyframes meshFloat3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4vmax,5vmax) scale(.94)}}
+body{background:
+  radial-gradient(circle at 15% 10%,rgba(255,255,255,.55),transparent 45%),
+  linear-gradient(180deg,var(--bg),var(--bg))}
+
+/* ═══════════════ GLASS SURFACE — SHARED ═══════════════ */
+/* Le flou (backdrop-filter) est coûteux en performance quand il est répété sur beaucoup
+   d'éléments à l'écran en même temps (grilles de cartes). On le réserve donc aux éléments
+   uniques (header, modales, tiroir, bottom nav…) pour un défilement fluide ; les grilles
+   de cartes gardent un fond translucide + bordure + ombre, sans flou individuel. */
+#hdr,.pdrop,.drawer,.aov .abox,.det-panel,.cpanel,.chatwin,#nbar,.toast,.bottomnav,
+.promo-row input,.ainput,.review-input,.cwinput,#chinput,
+#nbcd,.ibtn,.hbtn-ghost,.profile-av,.write-review,.shop-review-form,
+.info-block,.loyalty-card,.admin-shortcut,.seccard-glass,.pf-hero-av,.hcard{
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+}
+.svc,.hcard,.ftile,.tcard,.cat-tab,.review-card,.write-review,.shop-review-form,.pdrop,
+.abox,.drawer,.det-panel,.cpanel,.chatwin,#hdr,.bottomnav{
+  border:1px solid var(--border);
+  box-shadow:var(--sh);
+}
+.svc::before,.hcard::before,.abox::before,.svc-show-card::before,.info-block::before,
+.seccard-glass::before,.loyalty-card::before,.admin-shortcut::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(160deg,var(--glass-hl),transparent 40%);
+  opacity:.5;
+}
+.svc-show-card,.info-block,.seccard-glass,.loyalty-card,.admin-shortcut{position:relative;overflow:hidden}
+
+/* ═══════════════ NOTIFICATION BAR ═══════════════ */
+#nbar{
+  background:var(--nb-bg);color:#fff;
+  padding:11px 20px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:.84rem;font-weight:600;
+  position:relative;z-index:210;
+  overflow:hidden;
+}
+#nbar::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 60px);
+  pointer-events:none;
+}
+.nb-icon{font-size:1rem;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(.92)}}
+.nb-text{flex:1;text-align:center}
+.nb-countdown{
+  background:rgba(0,0,0,.25);border-radius:6px;padding:3px 9px;
+  font-size:.78rem;font-weight:800;letter-spacing:.05em;font-family:'Space Grotesk',sans-serif;
+  display:inline-flex;align-items:center;gap:5px;
+}
+#nbar.hidden{display:none}
+.nb-close{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:rgba(255,255,255,.6);font-size:.8rem;transition:.2s;flex-shrink:0}
+.nb-close:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* ═══════════════ HEADER ═══════════════ */
+#hdr{
+  position:sticky;top:10px;z-index:200;
+  background:transparent;border:none;
+  padding:0 12px;
+  transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .3s ease;
+}
+#hdr.hdr-hidden{transform:translateY(-140%);opacity:0;pointer-events:none}
+.hdr-in{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 10px 8px 8px;max-width:1180px;margin:0 auto;
+  background:var(--card);border:1px solid var(--border);border-radius:26px;
+  box-shadow:var(--sh);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  transition:box-shadow .3s,border-radius .3s;
+}
+#hdr.scrolled .hdr-in{box-shadow:var(--sh2)}
+.brand-id{display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:1}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.ldot{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.82rem;flex-shrink:0;overflow:hidden}
+.ldot img{width:100%;height:100%;object-fit:cover}
+.logo-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.hnav{display:flex;align-items:center;gap:2px}
+.hnav a{padding:7px 13px;border-radius:8px;font-size:.86rem;font-weight:500;color:var(--text2);transition:.2s}
+.hnav a:hover{background:var(--a3);color:var(--a)}
+.hactions{display:flex;align-items:center;gap:7px}
+.hbtn{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;font-size:.82rem;font-weight:600;transition:.2s;white-space:nowrap}
+.hbtn-solid{background:var(--a);color:#fff}
+.hbtn-solid:hover{background:var(--a2);transform:translateY(-1px)}
+.hbtn-ghost{border:1px solid var(--border);color:var(--text2)}
+.hbtn-ghost:hover{background:var(--a3);border-color:var(--a);color:var(--a)}
+.cart-n{background:#fff;color:var(--a);border-radius:50%;width:17px;height:17px;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.profile-wrap{position:relative}
+.profile-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--a)}
+.pdrop{position:absolute;top:calc(100%+8px);right:0;width:210px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--sh2);opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s;z-index:300;overflow:hidden}
+.pdrop.on{opacity:1;pointer-events:all;transform:translateY(0)}
+.pdrop-user{padding:13px 15px;border-bottom:1px solid var(--border)}
+.pdrop-name{font-size:.88rem;font-weight:700}
+.pdrop-email{font-size:.74rem;color:var(--text3);margin-top:2px;word-break:break-all}
+.pdrop-item{display:flex;align-items:center;gap:9px;padding:10px 15px;font-size:.84rem;font-weight:500;color:var(--text2);transition:.18s;cursor:pointer;width:100%}
+.pdrop-item:hover{background:var(--a3);color:var(--a)}
+.pdrop-item i{width:15px;text-align:center;font-size:.8rem}
+.pdrop-item.danger{color:#e74c3c}
+.pdrop-item.danger:hover{background:rgba(231,76,60,.08)}
+.ibtn{width:33px;height:33px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text2);border:1px solid var(--border);font-size:.88rem;transition:.2s}
+.ibtn:hover{background:var(--a3);border-color:var(--a);color:var(--a)}
+.burger{display:none;flex-direction:column;gap:4px;width:33px;height:33px;justify-content:center;align-items:center;border-radius:8px;transition:.2s}
+.burger:hover{background:var(--bg2)}
+.burger span{width:17px;height:1.5px;background:var(--text);border-radius:2px;transition:.25s}
+.burger.x span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0;width:0}
+.burger.x span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+/* ═══════════════ DRAWER ═══════════════ */
+.dov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:280;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(3px)}
+.dov.on{opacity:1;pointer-events:all}
+.drawer{position:fixed;top:0;right:0;width:min(290px,86vw);height:100dvh;background:var(--card);border-left:1px solid var(--border);z-index:290;padding:22px 18px;display:flex;flex-direction:column;gap:18px;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+.drawer.on{transform:translateX(0)}
+.dr-top{display:flex;justify-content:space-between;align-items:center}
+.drawer .hnav{flex-direction:column;align-items:stretch}
+.drawer .hnav a{padding:11px 13px;font-size:.92rem}
+.dr-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+
+/* ═══════════════ AUTH MODAL ═══════════════ */
+.aov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(8px)}
+.aov.on{opacity:1;pointer-events:all}
+.abox{width:min(410px,92vw);background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--sh2);padding:30px 26px;transform:scale(.96) translateY(12px);transition:.28s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.aov.on .abox{transform:scale(1) translateY(0)}
+.acl{position:absolute;top:13px;right:13px;width:27px;height:27px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.85rem;transition:.18s}
+.acl:hover{background:var(--bg2)}
+.atabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:22px}
+.atab{flex:1;padding:9px;font-size:.87rem;font-weight:700;color:var(--text3);text-align:center;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;font-family:'Space Grotesk',sans-serif}
+.atab.on{color:var(--a);border-color:var(--a)}
+.aform{display:flex;flex-direction:column;gap:11px}
+.ainput{padding:10px 13px;border-radius:9px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:.88rem;font-family:inherit;outline:none;transition:.18s;width:100%}
+.ainput:focus{border-color:var(--a)}
+.ainput::placeholder{color:var(--text3)}
+.aerr{font-size:.78rem;color:#e74c3c;text-align:center;min-height:16px}
+.apanel{display:none;flex-direction:column;gap:11px}
+.apanel.on{display:flex}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero{background:linear-gradient(160deg,var(--hero-from),var(--hero-to));padding:80px 0 60px;position:relative;overflow:hidden;width:100%}
+.hero::after{content:'';position:absolute;top:-120px;right:-80px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,var(--a3),transparent 70%);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:100px;background:var(--grn-light);color:var(--grn);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:1px solid rgba(40,119,77,.22);margin-bottom:15px}
+.hero-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{font-style:normal;color:var(--grn)}
+.hero-p{font-size:.93rem;color:var(--text2);line-height:1.75;margin-bottom:24px;max-width:420px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.hstats{display:flex;gap:28px;margin-top:30px;padding-top:22px;border-top:1px solid var(--border)}
+.sn{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;color:var(--grn)}
+.sl{font-size:.75rem;color:var(--text3);margin-top:2px}
+.hcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--sh2);position:relative;overflow:hidden;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hcard-top{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a),var(--a2))}
+.chip{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:6px 11px;font-size:.74rem;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:var(--sh);white-space:nowrap}
+.chip1{top:-14px;left:-10px;animation:ca 5s ease infinite}
+.chip2{bottom:-12px;right:-10px;animation:ca 5s ease infinite .4s reverse}
+@keyframes ca{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ═══════════════ PRODUCTS ═══════════════ */
+.prodsec{padding:72px 0}
+.sec-eyebrow{font-size:.71rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--grn);margin-bottom:8px}
+.sec-h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.sec-sub{font-size:.89rem;color:var(--text2);margin-bottom:36px;max-width:440px;line-height:1.75}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.b1{grid-column:span 1}.b2{grid-column:span 2}
+
+/* PRODUCT CARD */
+.svc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;box-shadow:var(--sh);position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s;cursor:pointer}
+.svc:hover{transform:translateY(-5px);box-shadow:var(--sh2);border-color:var(--a)}
+.svc-img{width:100%;height:110px;object-fit:cover;border-radius:9px;margin-bottom:12px}
+.svc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;margin-bottom:11px;flex-shrink:0}
+.svc-bg{position:absolute;bottom:-6px;right:-3px;font-size:5rem;opacity:.04;pointer-events:none;transition:.3s}
+.svc:hover .svc-bg{opacity:.07;transform:scale(1.06) rotate(-5deg)}
+.sbadge{position:absolute;top:13px;right:13px;padding:3px 8px;border-radius:6px;font-size:.67rem;font-weight:700;color:#fff}
+.bp{background:var(--a)}.bn{background:var(--grn)}.be{background:linear-gradient(135deg,var(--secondary),var(--gold));color:#2b2408}.bg{background:var(--muted)}
+.sname{font-family:'Space Grotesk',sans-serif;font-size:.94rem;font-weight:700;margin-bottom:5px;line-height:1.2}
+.sdesc{font-size:.84rem;color:var(--text2);line-height:1.7;margin-bottom:12px}
+.stags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.stag{padding:2px 7px;border-radius:5px;font-size:.68rem;font-weight:600;background:var(--a3);color:var(--a);border:1px solid rgba(20,11,234,.18)}
+.spr{display:flex;align-items:baseline;gap:4px;margin-bottom:3px}
+.sprice{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:800;color:var(--a)}
+.sunit{font-size:.71rem;color:var(--text3)}
+.snote{font-size:.71rem;color:var(--text3);margin-bottom:10px}
+.spromo{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:5px;background:rgba(231,76,60,.08);color:#e74c3c;font-size:.7rem;font-weight:700;margin-bottom:7px;border:1px solid rgba(231,76,60,.15)}
+.svc-countdown{display:flex;align-items:center;gap:6px;padding:5px 9px;background:var(--bg2);border-radius:7px;font-size:.72rem;font-weight:700;margin-bottom:9px;border:1px solid var(--border)}
+.svc-countdown i{color:var(--a);font-size:.7rem}
+.scd-time{font-family:'Space Grotesk',sans-serif;color:var(--a)}
+.atc{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:9px;border-radius:9px;font-size:.8rem;font-weight:700;font-family:inherit;cursor:pointer;color:var(--a);background:var(--a3);border:1.5px solid rgba(20,11,234,.2);transition:.2s;margin-top:4px}
+.atc:hover{background:var(--a);color:#fff;border-color:transparent;transform:translateY(-1px)}
+.atc:active{transform:scale(.97)}
+.atc.added{background:var(--a);color:#fff;border-color:transparent}
+.atc-locked{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px;border-radius:9px;font-size:.79rem;font-weight:600;color:var(--text3);background:var(--bg2);border:1.5px solid var(--border);cursor:pointer;margin-top:4px;transition:.2s}
+.atc-locked:hover{border-color:var(--a);color:var(--a)}
+/* Rating stars on card */
+.svc-rating{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.stars-sm{color:var(--gold);font-size:.7rem;letter-spacing:1px}
+.rating-count{font-size:.7rem;color:var(--text3)}
+/* Detail slide panel */
+.det-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:350;opacity:0;pointer-events:none;transition:.28s;backdrop-filter:blur(5px)}
+.det-ov.on{opacity:1;pointer-events:all}
+.det-panel{position:fixed;top:0;right:-110%;width:min(520px,100vw);height:100dvh;background:var(--card);border-left:1px solid var(--border);z-index:360;display:flex;flex-direction:column;box-shadow:var(--sh2);transition:right .36s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+.det-panel.on{right:0}
+.det-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:2}
+.det-hdr h2{font-family:'Space Grotesk',sans-serif;font-size:.96rem;font-weight:800}
+.det-body{padding:20px;flex:1}
+.det-img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.det-icon-wrap{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff;margin-bottom:14px}
+.det-name{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.det-price{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:800;color:var(--a);margin-bottom:4px}
+.det-unit{font-size:.8rem;color:var(--text3);margin-bottom:12px}
+.det-desc{font-size:.9rem;color:var(--text2);line-height:1.75;margin-bottom:16px}
+.det-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.det-divider{height:1px;background:var(--border);margin:18px 0}
+.det-sec-title{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.det-rating-summary{display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg2);border-radius:12px;margin-bottom:16px}
+.det-score{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:800;color:var(--grn);line-height:1}
+.det-stars{color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:3px}
+.det-nreviews{font-size:.78rem;color:var(--text3)}
+.review-card{background:var(--bg2);border-radius:10px;padding:13px 15px;margin-bottom:10px;border:1px solid var(--border)}
+.review-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.review-author{font-size:.85rem;font-weight:700}
+.review-date{font-size:.72rem;color:var(--text3)}
+.review-stars{color:var(--gold);font-size:.75rem;margin-bottom:5px}
+.review-text{font-size:.83rem;color:var(--text2);line-height:1.65}
+/* Write review */
+.write-review{background:var(--bg2);border-radius:12px;padding:16px;border:1px solid var(--border);margin-top:16px}
+.write-review h4{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:800;margin-bottom:12px}
+.star-selector{display:flex;gap:5px;margin-bottom:12px}
+.star-selector i{font-size:1.3rem;color:var(--text3);cursor:pointer;transition:.15s}
+.star-selector i.active,.star-selector i:hover{color:var(--gold)}
+.review-input{width:100%;padding:10px 13px;border-radius:9px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;font-family:inherit;outline:none;resize:vertical;min-height:80px;transition:.18s}
+.review-input:focus{border-color:var(--a)}
+.review-input::placeholder{color:var(--text3)}
+.review-submit{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;border-radius:9px;background:var(--a);color:#fff;font-size:.85rem;font-weight:700;margin-top:10px;cursor:pointer;transition:.2s;border:none;font-family:inherit}
+.review-submit:hover{background:var(--a2)}
+.review-login-note{font-size:.78rem;color:var(--text3);text-align:center;margin-top:8px}
+.no-reviews{text-align:center;padding:24px;color:var(--text3);font-size:.85rem}
+
+/* ═══════════════ CATEGORY TABS ═══════════════ */
+.cat-tabs-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:28px}
+.cat-tabs-wrap::-webkit-scrollbar{display:none}
+.cat-tabs{display:flex;gap:8px;width:max-content;padding-bottom:4px}
+.cat-tab{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:50px;font-size:.82rem;font-weight:700;color:var(--text2);background:var(--card);border:1.5px solid var(--border);cursor:pointer;transition:.2s;white-space:nowrap;font-family:inherit}
+.cat-tab:hover{border-color:var(--a);color:var(--a)}
+.cat-tab.active{background:var(--a);color:#fff;border-color:var(--a);box-shadow:0 4px 14px rgba(20,11,234,.3)}
+.cat-tab i{font-size:.8rem}
+.cat-section{margin-bottom:36px}
+.cat-section-title{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.cat-section-title i{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.82rem;color:#fff;flex-shrink:0}
+
+/* ═══════════════ IMAGE GALLERY (modal détail) ═══════════════ */
+.det-gallery{margin-bottom:16px}
+.det-gallery-main{width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:8px;cursor:zoom-in;transition:.2s}
+.det-gallery-main:hover{opacity:.92}
+.det-gallery-thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.det-gallery-thumbs::-webkit-scrollbar{display:none}
+.det-thumb{width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:.18s;flex-shrink:0}
+.det-thumb.active,.det-thumb:hover{border-color:var(--a)}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.22s}
+.lightbox.on{opacity:1;pointer-events:all}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:10px;object-fit:contain}
+.lb-close{position:absolute;top:16px;right:18px;color:#fff;font-size:1.4rem;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.12);transition:.18s}
+.lb-close:hover{background:rgba(255,255,255,.22)}
+
+/* LOADING */
+.ploading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:60px 0;color:var(--text3)}
+.spin{width:34px;height:34px;border:3px solid var(--border);border-top-color:var(--a);border-radius:50%;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══════════════ FEATURES ═══════════════ */
+.featsec{padding:72px 0;background:var(--bg2)}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.ftile{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 18px;text-align:center;box-shadow:var(--sh);transition:.22s}
+.ftile:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.fic{font-size:1.6rem;color:var(--a);margin-bottom:11px}
+.ftile h4{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:6px}
+.ftile p{font-size:.79rem;color:var(--text2);line-height:1.65}
+
+/* ═══════════════ TESTIMONIALS (avis boutique) ═══════════════ */
+.tsec{padding:72px 0}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--sh);transition:.22s}
+.tcard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.tq{font-size:2rem;color:var(--a);opacity:.2;line-height:1;margin-bottom:6px}
+.ttxt{font-size:.84rem;color:var(--text2);line-height:1.75;font-style:italic;margin-bottom:14px}
+.tauth{display:flex;align-items:center;gap:9px}
+.tav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;color:#fff;flex-shrink:0}
+.tname{font-size:.84rem;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.trole{font-size:.71rem;color:var(--text3);margin-top:1px}
+.tstars{color:var(--gold);font-size:.7rem;margin-top:2px}
+/* Write shop review */
+.shop-review-form{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:24px;box-shadow:var(--sh)}
+.shop-review-form h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:800;margin-bottom:14px}
+
+/* ═══════════════ FLOATING CART ═══════════════ */
+.fcart{display:none}
+.fcn{position:absolute;top:-5px;right:-5px;width:17px;height:17px;background:#fff;color:var(--a);border-radius:50%;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+/* ═══════════════ CART PANEL ═══════════════ */
+.cov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(4px)}
+.cov.on{opacity:1;pointer-events:all}
+.cpanel{position:fixed;top:0;right:-110%;width:min(400px,92vw);height:100dvh;background:var(--card);border-left:1px solid var(--border);z-index:310;display:flex;flex-direction:column;box-shadow:var(--sh2);transition:right .32s cubic-bezier(.4,0,.2,1)}
+.cpanel.on{right:0}
+.chdr{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid var(--border)}
+.chdr h2{font-family:'Space Grotesk',sans-serif;font-size:.96rem;font-weight:800}
+.ccl{width:27px;height:27px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.88rem;transition:.18s}
+.ccl:hover{background:var(--bg2)}
+.cbody{padding:14px 20px;overflow-y:auto;flex:1}
+.cempty{display:flex;flex-direction:column;align-items:center;gap:9px;padding:40px 0;color:var(--text3)}
+.cempty i{font-size:2.2rem;opacity:.25}
+.cempty p{font-size:.84rem}
+.ci{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:9px}
+.cin{font-size:.87rem;font-weight:700}
+.cip{font-size:.77rem;color:var(--a);font-weight:600;margin-top:2px}
+.cirm{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.8rem;transition:.18s;flex-shrink:0}
+.cirm:hover{background:rgba(231,76,60,.09);color:#e74c3c}
+.cfoot{padding:13px 20px 18px;border-top:1px solid var(--border)}
+.promo-row{display:flex;gap:7px;margin-bottom:13px}
+.promo-row input{flex:1;padding:9px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:.83rem;font-family:inherit;outline:none;transition:.18s}
+.promo-row input:focus{border-color:var(--a)}
+.promo-row input::placeholder{color:var(--text3)}
+.promo-apply{padding:9px 14px;border-radius:8px;background:var(--a);color:#fff;font-size:.8rem;font-weight:700;font-family:inherit;transition:.18s}
+.promo-apply:hover{background:var(--a2)}
+.promo-msg{font-size:.77rem;margin-bottom:11px;min-height:16px;font-weight:600}
+.promo-msg.ok{color:var(--grn)}
+.promo-msg.err{color:#e74c3c}
+.ctrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.ctlbl{font-size:.83rem;color:var(--text2)}
+.ctval{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:800}
+.ct-disc{font-size:.8rem;color:var(--grn);font-weight:600}
+#cobtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:9px;font-size:.87rem;font-weight:800;font-family:inherit;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;box-shadow:0 4px 16px rgba(20,11,234,.3);cursor:pointer;transition:.22s;margin-top:12px;border:none}
+#cobtn:hover:not(:disabled){transform:translateY(-2px)}
+#cobtn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ═══════════════ CHATBOT — FIX POSITION FIXE ═══════════════ */
+.chatbtn{
+  position:fixed;
+  bottom:calc(78px + env(safe-area-inset-bottom) + 14px);
+  left:18px;
+  z-index:150;
+  width:52px;height:52px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--a),var(--a2));
+  color:#fff;font-size:1.15rem;
+  box-shadow:0 5px 22px rgba(20,11,234,.36);
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:box-shadow .22s,background .22s;
+  /* FIX: transform rigide pour éviter le déplacement au scroll */
+  transform:translateZ(0);
+  will-change:auto;
+  /* CRITIQUE: isolation du contexte de stacking */
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+.chatbtn:hover{box-shadow:0 8px 28px rgba(20,11,234,.48);background:linear-gradient(135deg,var(--a-light),var(--a))}
+.chatpulse{position:absolute;top:1px;right:1px;width:11px;height:11px;background:var(--grn);border-radius:50%;border:2px solid var(--card);pointer-events:none}
+.chatwin{
+  position:fixed;
+  bottom:calc(78px + env(safe-area-inset-bottom) + 74px);left:18px;
+  z-index:149;
+  width:min(310px,calc(100vw - 36px));
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--sh2);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  transform:scale(.9) translateY(20px);
+  opacity:0;
+  pointer-events:none;
+  transform-origin:bottom left;
+  transition:.26s cubic-bezier(.4,0,.2,1);
+}
+.chatwin.on{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.cwhdr{display:flex;align-items:center;gap:10px;padding:13px 15px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff}
+.cwav{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:.88rem}
+.cwinfo .cn{font-size:.86rem;font-weight:700}
+.cwinfo .cs{font-size:.7rem;opacity:.7}
+.cwmsgs{height:240px;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:86%;padding:8px 11px;border-radius:11px;font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.mbot{background:var(--bg2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.musr{background:var(--a);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.cwinput{display:flex;gap:7px;padding:9px 11px;border-top:1px solid var(--border)}
+#chinput{flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:.8rem;font-family:inherit;outline:none}
+#chsend{width:31px;height:31px;border-radius:8px;background:var(--a);color:#fff;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.18s}
+#chsend:hover{background:var(--a2)}
+.typing{display:flex;align-items:center;gap:4px;padding:9px 11px;background:var(--bg2);border-radius:11px;border-bottom-left-radius:4px;width:fit-content}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--text3);animation:dot 1.2s ease-in-out infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.chat-ai-badge{font-size:.65rem;background:var(--a3);color:var(--a);padding:2px 6px;border-radius:4px;font-weight:700;margin-left:6px}
+
+
+
+/* ═══════════════ TOAST ═══════════════ */
+.toasts{position:fixed;top:76px;right:14px;z-index:600;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:9px;color:#fff;font-size:.81rem;font-weight:600;box-shadow:var(--sh2);animation:tIn .26s cubic-bezier(.34,1.56,.64,1)}
+.ts{background:var(--grn)}.te{background:#e74c3c}.ti{background:var(--a)}
+.toast.out{animation:tOut .2s ease forwards}
+@keyframes tIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tOut{to{opacity:0;transform:translateX(16px)}}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{background:#0A0821;color:rgba(255,255,255,.55);padding:52px 0 24px}
+.ftgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;margin-bottom:36px}
+.ftbrand .logo{color:#fff;margin-bottom:10px}
+.ftbrand p{font-size:.8rem;color:rgba(255,255,255,.34);line-height:1.75}
+.ftcol h4{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.26);margin-bottom:12px;font-family:'Space Grotesk',sans-serif}
+.ftcol ul{display:flex;flex-direction:column;gap:6px}
+.ftcol a{font-size:.81rem;color:rgba(255,255,255,.44);transition:.18s;display:flex;align-items:center;gap:6px}
+.ftcol a:hover{color:#fff}
+.ftcol a i{color:var(--a);font-size:.78rem}
+.ftbot{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ftbot p{font-size:.74rem;color:rgba(255,255,255,.22)}
+.ftscs{display:flex;gap:7px}
+.ftsc{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.76rem;transition:.2s}
+.ftsc:hover{background:var(--a);color:#fff;border-color:transparent;transform:translateY(-2px)}
+footer{border-radius:28px 28px 0 0}
+
+/* ═══════════════ BOTTOM NAV BAR ═══════════════ */
+.bottomnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:250;
+  display:flex;align-items:stretch;justify-content:space-around;
+  background:var(--card);
+  border:1px solid var(--border);border-left:none;border-right:none;border-bottom:none;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:var(--sh2);
+}
+.bnitem{
+  position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:6px 2px;border-radius:14px;color:var(--text3);transition:.22s;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;min-width:0;
+}
+.bnitem i{font-size:1.05rem;transition:transform .22s}
+.bnlabel{font-size:.63rem;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bnitem.active{color:var(--a)}
+.bnitem.active i{transform:translateY(-2px) scale(1.08)}
+.bnitem .bnindicator{
+  position:absolute;top:0;left:50%;transform:translateX(-50%) scaleX(0);width:22px;height:3px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,var(--a),var(--a2));transition:transform .25s cubic-bezier(.4,0,.2,1);
+}
+.bnitem.active .bnindicator{transform:translateX(-50%) scaleX(1)}
+.bnitem:active{transform:scale(.93)}
+.bn-badge{
+  position:absolute;top:2px;right:calc(50% - 20px);min-width:15px;height:15px;padding:0 3px;border-radius:50%;
+  background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-size:.58rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.bn-fab{
+  position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:16px;margin-top:-20px;
+  background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-size:1.15rem;
+  box-shadow:0 10px 26px -6px var(--a),inset 0 1px 0 rgba(255,255,255,.35);
+  border:3px solid var(--card);transition:.22s;
+}
+.bn-fab:active{transform:scale(.92)}
+.bn-fab .bn-badge{top:-4px;right:-4px}
+
+/* ═══════════════ PAGE PRODUIT ENTIÈRE ═══════════════ */
+#productDetailPage{padding-bottom:0}
+.pdet-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid var(--border)}
+.pdet-back{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg2);color:var(--text);border:1px solid var(--border);flex-shrink:0;transition:.18s}
+.pdet-back:hover{background:var(--a);color:#fff;border-color:transparent}
+.pdet-topbar-title{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.9rem}
+.pdet-cover{width:100%;height:180px;background-color:var(--a3);background-size:cover;background-position:center}
+.pdet-fiche{padding:0 0 30px;position:relative}
+.pdet-icon-float{
+  width:74px;height:74px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.7rem;margin-top:-37px;margin-bottom:14px;
+  border:4px solid var(--bg);box-shadow:0 10px 26px -6px rgba(0,0,0,.35);position:relative;z-index:2;
+}
+/* ═══════════════ FORMATAGE RICHE — descriptions produits ═══════════════ */
+.rt-content{margin-bottom:6px}
+.rt-p{font-size:.87rem;color:var(--text2);line-height:1.9;margin-bottom:13px}
+.rt-quote{border-left:3px solid var(--a);padding:11px 15px;margin:14px 0;background:var(--a3);border-radius:0 12px 12px 0;font-style:italic;color:var(--text2);font-size:.85rem;line-height:1.7}
+.rt-list{margin:8px 0 16px 4px;display:flex;flex-direction:column;gap:7px;list-style:none}
+.rt-list li{font-size:.86rem;color:var(--text2);line-height:1.6;padding-left:18px;position:relative}
+.rt-list li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--a)}
+.rt-content strong{color:var(--text);font-weight:800}
+.rt-content em{color:var(--grn);font-style:italic}
+
+/* ═══════════════ PORTFOLIO — IDENTITÉ CIRCULAIRE ═══════════════ */
+.pf-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 28px}
+.pf-hero-av{
+  width:88px;height:88px;border-radius:50%;
+  background:linear-gradient(135deg,var(--a),var(--a2));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;
+  border:4px solid var(--card);outline:1.5px solid var(--gold);outline-offset:4px;
+  box-shadow:0 14px 34px -8px var(--a),inset 0 1px 0 rgba(255,255,255,.4);
+  margin-bottom:14px;overflow:hidden;position:relative;
+}
+.pf-hero-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pf-hero-name{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.01em}
+.pf-hero-sub{font-size:.78rem;color:var(--text3);font-weight:600;margin-top:5px;display:flex;align-items:center;gap:6px}
+.pf-hero-sub i{font-size:.55rem;color:var(--grn)}
+
+/* ═══════════════ CONFIRMATION DE PAIEMENT ═══════════════ */
+.pay-success-ov{display:none;position:fixed;inset:0;background:rgba(11,10,30,.55);backdrop-filter:blur(6px);z-index:800;align-items:center;justify-content:center;padding:20px}
+.pay-success-ov.show{display:flex}
+.pay-success-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh2);padding:34px 26px;max-width:360px;width:100%;text-align:center;animation:paySuccessPop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes paySuccessPop{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.pay-success-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--grn),#3DA06B);color:#fff;font-size:1.6rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 10px 26px -6px rgba(40,119,77,.5)}
+.pay-success-box h3{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:8px}
+.pay-success-box p{font-size:.85rem;color:var(--text2);margin-bottom:6px}
+.pay-success-amount{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:800;color:var(--a);margin-bottom:14px}
+.pay-success-hint{font-size:.76rem;color:var(--text3);margin-bottom:16px}
+
+/* ═══════════════ PARAMÈTRES ═══════════════ */
+.seccard-glass{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 22px;box-shadow:var(--sh);text-align:center;margin-bottom:20px}
+.param-login-icon{width:50px;height:50px;border-radius:50%;background:var(--a3);color:var(--a);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 14px}
+.seccard-glass h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:800;margin-bottom:8px}
+.seccard-glass p{font-size:.83rem;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.param-profile{display:flex;align-items:center;gap:13px;text-align:left}
+.param-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.param-name{font-size:.95rem;font-weight:800}
+.param-email{font-size:.78rem;color:var(--text3);margin-top:2px;word-break:break-all}
+.loyalty-card{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--grn-light),rgba(255,255,255,.4));backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(40,119,77,.22);border-radius:16px;padding:16px 18px;margin-bottom:20px}
+.loyalty-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--grn),#3DA06B);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.loyalty-pts{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:800}
+.loyalty-pts span{color:var(--grn)}
+.loyalty-sub{font-size:.72rem;color:var(--text3);margin-top:2px}
+.admin-shortcut{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:20px;box-shadow:var(--sh)}
+.admin-shortcut-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#13132B,#2A2B5C);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.order-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:11px 14px;margin-bottom:8px}
+.order-item-top{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:4px}
+.order-item-date{font-size:.72rem;color:var(--text3)}
+.order-item-items{font-size:.78rem;color:var(--text2);line-height:1.6}
+
+/* ═══════════════ THEME PICKER (Paramètres) ═══════════════ */
+
+/* ═══════════════ PRODUITS EN VEDETTE (accueil) ═══════════════ */
+.featured-sec{padding:8px 0 40px}
+.featured-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px;gap:10px}
+.featured-seeall{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--a);white-space:nowrap;padding-bottom:2px}
+.featured-scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px}
+.featured-scroll::-webkit-scrollbar{display:none}
+.feat-card{scroll-snap-align:start;flex:0 0 auto;width:160px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh);overflow:hidden;cursor:pointer;transition:transform .22s,box-shadow .22s;position:relative}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--a)}
+.feat-card-img{width:100%;height:110px;object-fit:cover;background:var(--bg2)}
+.feat-card-icon{width:100%;height:110px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff}
+.feat-card-body{padding:11px 12px 13px}
+.feat-card-name{font-size:.8rem;font-weight:700;line-height:1.3;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.1em}
+.feat-card-price{font-family:'Space Grotesk',sans-serif;font-size:.92rem;font-weight:800;color:var(--a)}
+.feat-card-badge{position:absolute;margin:8px;padding:2px 8px;border-radius:6px;font-size:.62rem;font-weight:800;color:#fff;z-index:1}
+@media(min-width:960px){.feat-card{width:190px}.feat-card-img,.feat-card-icon{height:130px}}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.pf-item{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1;cursor:pointer;border:1px solid var(--border);box-shadow:var(--sh);background:var(--card)}
+.pf-item img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.pf-item:hover img{transform:scale(1.07)}
+.pf-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.72));display:flex;flex-direction:column;justify-content:flex-end;padding:9px;opacity:0;transition:.25s}
+.pf-item:hover .pf-overlay{opacity:1}
+.pf-title{color:#fff;font-size:.74rem;font-weight:700;line-height:1.3}
+.pf-cat{color:rgba(255,255,255,.7);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.pf-empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--text3)}
+.pf-empty i{font-size:2rem;opacity:.3;display:block;margin-bottom:10px}
+
+/* ═══════════════ INFO BLOCK — descriptions lisibles et bien séparées ═══════════════ */
+.info-block{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--sh)}
+.info-block h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center}
+.info-desc{font-size:.87rem;color:var(--text2);line-height:1.8;margin-bottom:18px;padding-bottom:18px;border-bottom:1px dashed var(--border)}
+.info-rows{display:flex;flex-direction:column;gap:11px}
+.info-row{display:flex;align-items:center;gap:11px;font-size:.85rem;color:var(--text);font-weight:600}
+.info-row i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,rgba(40,119,77,.16),rgba(40,119,77,.05));backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);border:1px solid rgba(40,119,77,.22);color:var(--grn);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+
+/* ═══════════════ SERVICE SHOWCASE — cartes catégories formatées ═══════════════ */
+.svc-showcase{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+.svc-show-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 18px;box-shadow:var(--sh);transition:.22s}
+.svc-show-card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--a)}
+.svc-show-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem;margin-bottom:13px}
+.svc-show-card h4{font-family:'Space Grotesk',sans-serif;font-size:.94rem;font-weight:800;margin-bottom:11px;padding-bottom:11px;border-bottom:1px dashed var(--border)}
+.svc-show-list{display:flex;flex-direction:column;gap:8px}
+.svc-show-list li{display:flex;align-items:flex-start;gap:8px;font-size:.81rem;color:var(--text2);line-height:1.5}
+.svc-show-list i{color:var(--grn);font-size:.68rem;margin-top:3px;flex-shrink:0}
+.contact-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.contact-chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:50px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);border:1px solid rgba(255,255,255,.7);box-shadow:var(--sh);font-size:.8rem;font-weight:700}
+.contact-chip i{color:var(--grn)}
+@media(max-width:960px){
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-showcase{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:580px){
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .svc-showcase{grid-template-columns:1fr;gap:9px}
+  .info-block{padding:18px}
+}
+
+/* ═══════════════ PAGES (navigation par vues, pas de scroll continu) ═══════════════ */
+.page{display:none;animation:pageIn .38s cubic-bezier(.2,.7,.3,1)}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════ BRAND IDENTITY STRIP ═══════════════ */
+.brand-av{position:relative;width:36px;height:36px;border-radius:50%;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.92rem;box-shadow:0 4px 14px -4px var(--a);border:1.5px solid var(--gold)}
+.brand-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.brand-dot{position:absolute;bottom:-1px;right:-1px;width:10px;height:10px;border-radius:50%;background:var(--grn);border:2px solid var(--card);box-shadow:0 0 0 0 rgba(40,119,77,.55);animation:brandPulse 2.4s ease infinite}
+@keyframes brandPulse{0%{box-shadow:0 0 0 0 rgba(40,119,77,.55)}70%{box-shadow:0 0 0 6px rgba(40,119,77,0)}100%{box-shadow:0 0 0 0 rgba(40,119,77,0)}}
+.brand-info{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.brand-name{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.9rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;opacity:0;transform:translateY(6px);animation:brandReveal .7s .15s cubic-bezier(.2,.8,.3,1) forwards}
+.brand-sub{font-size:.65rem;color:var(--text3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;opacity:0;transform:translateY(6px);animation:brandReveal .7s .3s cubic-bezier(.2,.8,.3,1) forwards;display:flex;align-items:center;gap:5px}
+.brand-sub i{font-size:.5rem;color:var(--grn);flex-shrink:0}
+@keyframes brandReveal{to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* ═══════════════ RESPONSIVE — FIX ANDROID ═══════════════ */
+@media(max-width:960px){
+  .hnav{display:none}.burger{display:flex}
+  .hgrid{grid-template-columns:1fr;gap:28px}
+  .hvisual{max-width:340px;margin:0 auto}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .tgrid{grid-template-columns:1fr}
+  .ftgrid{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .b2{grid-column:span 2}
+}
+@media(max-width:580px){
+  *{-webkit-tap-highlight-color:transparent}
+  img{max-width:100%;height:auto}
+  .hdr-in{padding:7px 12px 7px 7px;gap:6px;border-radius:22px}
+  /* FIX: empêche le bloc marque de pousser les éléments hors écran */
+  .brand-id{min-width:0;flex:1}
+  .brand-name,.brand-sub{max-width:108px}
+  .brand-name{font-size:.82rem}
+  .brand-sub{font-size:.6rem}
+  .hactions{gap:5px;flex-shrink:0}
+  .hero{padding:56px 0 36px}
+  .hero-h1{font-size:1.7rem}
+  .hbtns .hbtn-ghost{display:none}
+  .bento{grid-template-columns:1fr;gap:9px}
+  .b2{grid-column:span 1}
+  .fgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .ftgrid{grid-template-columns:1fr;gap:24px}
+  .ftbot{flex-direction:column;align-items:flex-start}
+  .fclbl{display:none}
+  .chip1,.chip2{display:none}
+  .cpanel{width:100vw}
+  .abox{padding:22px 17px}
+  /* FIX: panel détail plein écran sur mobile */
+  .det-panel{width:100vw}
+  .tgrid{grid-template-columns:1fr}
+  /* FIX: chatbot ne déborde pas */
+  .chatwin{width:calc(100vw - 32px);left:16px}
+  .bnlabel{font-size:.6rem}
+}
+/* FIX CRITIQUE: empêche tout débordement horizontal */
+html,body{overflow-x:hidden;width:100%}
+.wrap{width:100%;box-sizing:border-box}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-brand">
+    <div class="loader-av"><img src="https://i.ibb.co/fz1KR2gX/IMG-20260518-WA0080-2.jpg" alt="AfrikaYeelen" onerror='this.outerHTML="<i class=\"fas fa-shield-halved\"></i>"'></div>
+    <div class="loader-name">AfrikaYeelen</div>
+  </div>
+  <div class="loader-dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- AMBIENT GLASS MESH -->
+<div class="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- NOTIFICATION BAR -->
+<div id="nbar" class="hidden">
+  <span class="nb-icon"><i class="fas fa-bell"></i></span>
+  <span class="nb-text" id="nbtxt"></span>
+  <span class="nb-countdown hidden" id="nbcd"><i class="fas fa-clock"></i><span class="scd-time" id="nbcdtime">--:--:--</span></span>
+  <button class="nb-close" id="nbcl" aria-label="Fermer"><i class="fas fa-times"></i></button>
+</div>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="hdr-in">
+    <a href="#accueil" class="brand-id">
+      <div class="brand-av" id="brandAv"><img src="https://i.ibb.co/fz1KR2gX/IMG-20260518-WA0080-2.jpg" alt="AfrikaYeelen" onerror='this.outerHTML="<i class=\"fas fa-shield-halved\"></i>"'><span class="brand-dot"></span></div>
+      <div class="brand-info">
+        <span class="brand-name" id="brandName">AfrikaYeelen</span>
+        <span class="brand-sub"><i class="fas fa-circle"></i> <span id="brandSub">Studio créatif · Bobo-Dioulasso</span></span>
+      </div>
+    </a>
+    <nav class="hnav">
+      <a href="#accueil">Accueil</a>
+      <a href="#produits">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hactions">
+      <div class="profile-wrap" id="profWrap" style="display:none">
+        <div class="profile-av" id="profAv" onclick="document.getElementById('pdrop').classList.toggle('on')">?</div>
+        <div class="pdrop" id="pdrop">
+          <div class="pdrop-user"><div class="pdrop-name" id="pdName">—</div><div class="pdrop-email" id="pdEmail">—</div></div>
+          <button class="pdrop-item" onclick="window.oCart()"><i class="fas fa-shopping-bag"></i> Mon panier</button>
+          <button class="pdrop-item danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+        </div>
+      </div>
+      <button class="hbtn hbtn-ghost" id="loginBtn" style="display:none"><i class="fas fa-user"></i><span>Connexion</span></button>
+      <button class="hbtn hbtn-solid" id="hcart" aria-label="Panier"><i class="fas fa-shopping-bag"></i><span>Panier</span><span class="cart-n" id="hdn">0</span></button>
+      <button class="burger" id="burger" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- DRAWER -->
+<div class="dov" id="dov"></div>
+<aside class="drawer" id="drawer">
+  <div class="dr-top">
+    <a href="#" class="logo" onclick="window.dClose()"><div class="ldot" id="drawerLdot"><img src="https://i.ibb.co/fz1KR2gX/IMG-20260518-WA0080-2.jpg" alt="AfrikaYeelen" onerror='this.outerHTML="<i class=\"fas fa-shield-alt\"></i>"'></div><span id="drawerSiteName">AfrikaYeelen</span></a>
+    <button onclick="window.dClose()" class="ibtn"><i class="fas fa-times"></i></button>
+  </div>
+  <nav class="hnav" style="flex-direction:column;align-items:stretch">
+    <a href="#accueil" onclick="window.dClose()">Accueil</a>
+    <a href="#produits" onclick="window.dClose()">Services</a>
+    <a href="#portfolio" onclick="window.dClose()">Portfolio</a>
+    <a href="#contact" onclick="window.dClose()">Contact</a>
+  </nav>
+  <div class="dr-foot">
+    <button class="hbtn hbtn-solid" style="width:100%;justify-content:center" onclick="window.oCart();window.dClose()"><i class="fas fa-shopping-bag"></i> Mon panier</button>
+    <button class="hbtn hbtn-ghost" style="width:100%;justify-content:center" id="drLoginBtn"><i class="fas fa-user"></i> Connexion</button>
+  </div>
+</aside>
+
+<!-- AUTH MODAL -->
+<div class="aov" id="aov">
+  <div class="abox">
+    <button class="acl" id="acl"><i class="fas fa-times"></i></button>
+    <div class="logo" style="margin-bottom:18px"><div class="ldot" id="authLdot"><img src="https://i.ibb.co/fz1KR2gX/IMG-20260518-WA0080-2.jpg" alt="AfrikaYeelen" onerror='this.outerHTML="<i class=\"fas fa-shield-alt\"></i>"'></div><span id="authSiteName">AfrikaYeelen</span></div>
+    <div class="atabs">
+      <div class="atab on" id="tlogin" onclick="window.swTab('login')">Connexion</div>
+      <div class="atab" id="tsignup" onclick="window.swTab('signup')">Inscription</div>
+    </div>
+    <div class="apanel on" id="plogin">
+      <input class="ainput" type="email" id="lemail" placeholder="Adresse email" autocomplete="email">
+      <input class="ainput" type="password" id="lpass" placeholder="Mot de passe" autocomplete="current-password">
+      <div class="aerr" id="lerr"></div>
+      <button class="hbtn hbtn-solid" style="width:100%;justify-content:center;padding:11px" id="doLogin"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+    </div>
+    <div class="apanel" id="psignup">
+      <input class="ainput" type="text" id="sname" placeholder="Votre prénom / nom" autocomplete="name">
+      <input class="ainput" type="email" id="semail" placeholder="Adresse email" autocomplete="email">
+      <input class="ainput" type="password" id="spass" placeholder="Mot de passe (min. 6 car.)" autocomplete="new-password">
+      <div class="aerr" id="serr"></div>
+      <button class="hbtn hbtn-solid" style="width:100%;justify-content:center;padding:11px" id="doSignup"><i class="fas fa-user-plus"></i> Créer mon compte</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING CART -->
+<div class="fcart" id="fcart" role="button" tabindex="0" aria-label="Panier" style="position:fixed">
+  <i class="fas fa-shopping-cart"></i>
+  <span class="fclbl">Mon panier</span>
+  <span class="fcn" id="fcn">0</span>
+</div>
+
+<!-- CART PANEL -->
+<div class="cov" id="cov"></div>
+<aside class="cpanel" id="cpanel">
+  <div class="chdr"><h2>Mon Panier</h2><button class="ccl" id="ccl"><i class="fas fa-times"></i></button></div>
+  <div class="cbody" id="cbody"></div>
+  <div class="cfoot">
+    <div class="promo-row">
+      <input type="text" id="promoInput" placeholder="Code promo">
+      <button class="promo-apply" id="promoApply">Appliquer</button>
+    </div>
+    <div class="promo-msg" id="promoMsg"></div>
+    <div class="ctrow"><span class="ctlbl">Sous-total</span><span id="ctSub">0 FCFA</span></div>
+    <div class="ctrow" id="discRow" style="display:none"><span class="ctlbl ct-disc">Réduction</span><span class="ct-disc" id="ctDisc">-0 FCFA</span></div>
+    <div class="ctrow"><span class="ctlbl" style="font-weight:700">Total</span><span class="ctval" id="ctval">0 FCFA</span></div>
+    <button id="cobtn" disabled><i class="fas fa-bolt"></i> Payer et recevoir</button>
+  </div>
+</aside>
+
+<!-- CHATBOT — BOUTON FIXE -->
+<button class="chatbtn" id="chatbtn" aria-label="Ouvrir le chat">
+  <i class="fas fa-comments"></i>
+  <span class="chatpulse"></span>
+</button>
+<div class="chatwin" id="chatwin">
+  <div class="cwhdr">
+    <div class="cwav"><i class="fas fa-robot"></i></div>
+    <div class="cwinfo">
+      <div class="cn">Assistant IA<span class="chat-ai-badge">IA</span></div>
+      <div class="cs">En ligne · Propulsé par Alinux AI</div>
+    </div>
+    <button onclick="window.tChat()" style="margin-left:auto;color:rgba(255,255,255,.65);background:none;border:none;cursor:pointer;font-size:.88rem"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cwmsgs" id="cwmsgs">
+    <div class="msg mbot">👋 Bonjour ! Je suis l'assistant IA d'AfrikaYeelen.</div>
+    <div class="msg mbot">Posez-moi n'importe quelle question sur nos services : design, CV, dépannage informatique, formations, VPN/VPS, prix… 🚀</div>
+  </div>
+  <div class="cwinput">
+    <input type="text" id="chinput" placeholder="Votre question…" autocomplete="off">
+    <button id="chsend"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<!-- CONFIRMATION DE PAIEMENT (après retour de l'agrégateur) -->
+<div class="pay-success-ov" id="paymentSuccessOverlay">
+  <div class="pay-success-box">
+    <div class="pay-success-icon"><i class="fas fa-check"></i></div>
+    <h3>Paiement confirmé !</h3>
+    <p id="paySuccessDesc">—</p>
+    <div class="pay-success-amount" id="paySuccessAmount">—</div>
+    <p class="pay-success-hint">Redirection vers WhatsApp pour confirmer la livraison…</p>
+    <a href="#" id="paySuccessBtnWA" class="hbtn hbtn-solid" style="justify-content:center;width:100%" target="_blank"><i class="fab fa-whatsapp"></i> Continuer sur WhatsApp</a>
+  </div>
+</div>
+
+<!-- BOTTOM NAV BAR -->
+<nav class="bottomnav" id="bottomnav" aria-label="Navigation principale">
+  <a href="#accueil" class="bnitem" data-target="accueil"><span class="bnindicator"></span><i class="fas fa-house"></i><span class="bnlabel">Accueil</span></a>
+  <a href="#produits" class="bnitem" data-target="produits"><span class="bnindicator"></span><i class="fas fa-grip"></i><span class="bnlabel">Services</span></a>
+  <button class="bn-fab" id="bnCart" aria-label="Mon panier"><i class="fas fa-bag-shopping"></i><span class="bn-badge" id="bnCartBadge">0</span></button>
+  <a href="#portfolio" class="bnitem" data-target="portfolio"><span class="bnindicator"></span><i class="fas fa-images"></i><span class="bnlabel">Portfolio</span></a>
+  <a href="#parametres" class="bnitem" data-target="parametres"><span class="bnindicator"></span><i class="fas fa-gear" id="bnAccountIcon"></i><span class="bnlabel" id="bnAccountLabel">Paramètres</span></a>
+</nav>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="lb-close" id="lbClose"><i class="fas fa-times"></i></span>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<!-- PAGE PRODUIT — page entière dédiée -->
+<div class="page" data-page="produit-detail" id="productDetailPage">
+  <div class="pdet-topbar">
+    <button class="pdet-back" onclick="window.closeProductPage()"><i class="fas fa-arrow-left"></i></button>
+    <span class="pdet-topbar-title">Fiche service</span>
+  </div>
+  <div class="pdet-cover" id="pdetCover"></div>
+  <div class="wrap">
+    <div class="pdet-fiche" id="pdetFiche">
+      <!-- rempli dynamiquement -->
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: ACCUEIL -->
+<div class="page active" data-page="accueil">
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div class="hgrid">
+      <div class="rv">
+        <div class="pill"><i class="fas fa-star" style="font-size:.6rem"></i> <span id="heroTagline">Studio Créatif &amp; Digital</span></div>
+        <h1 class="hero-h1">Le digital au service<br><em>de votre réussite</em></h1>
+        <p class="hero-p" id="heroDesc">Graphisme &amp; design, CV professionnels, dépannage informatique, formations digitales et solutions VPN/VPS — AfrikaYeelen propose des services complets, rapides et accessibles pour tous vos besoins numériques.</p>
+        <div class="hbtns">
+          <a href="#produits" class="hbtn hbtn-solid"><i class="fas fa-th-large"></i> Voir les services</a>
+          <button class="hbtn hbtn-ghost" onclick="window.oCart()"><i class="fas fa-shopping-bag"></i> Mon panier</button>
+        </div>
+        <div class="hstats">
+          <div><div class="sn" id="heroStat1">1000+</div><div class="sl">Clients</div></div>
+          <div><div class="sn" id="statprod">—</div><div class="sl">Services</div></div>
+          <div><div class="sn">4h–15h</div><div class="sl">Disponibilité</div></div>
+        </div>
+      </div>
+      <div class="hvisual rv" style="transition-delay:.1s;position:relative;max-width:340px;margin-left:auto">
+        <div class="hcard">
+          <div class="hcard-top"></div>
+          <div class="svc-icon" style="background:linear-gradient(135deg,var(--a),var(--a2))"><i class="fas fa-palette"></i></div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:800;margin-bottom:10px">Pack Studio Créatif</div>
+          <ul style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+            <li style="display:flex;align-items:center;gap:8px;font-size:.83rem;color:var(--text2)"><i class="fas fa-circle-check" style="color:#28774D;font-size:.7rem"></i> Logos &amp; affiches sur-mesure</li>
+            <li style="display:flex;align-items:center;gap:8px;font-size:.83rem;color:var(--text2)"><i class="fas fa-circle-check" style="color:#28774D;font-size:.7rem"></i> CV &amp; lettres de motivation</li>
+            <li style="display:flex;align-items:center;gap:8px;font-size:.83rem;color:var(--text2)"><i class="fas fa-circle-check" style="color:#28774D;font-size:.7rem"></i> Dépannage &amp; VPN/VPS</li>
+          </ul>
+          <a href="#produits" class="hbtn hbtn-solid" style="width:100%;justify-content:center;font-size:.82rem">Explorer les offres</a>
+        </div>
+        <div class="chip chip1"><i class="fas fa-bolt" style="color:var(--a)"></i> Rapide</div>
+        <div class="chip chip2"><i class="fas fa-lock" style="color:#140BEA"></i> Fiable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUITS EN VEDETTE — pour que ça se sente vraiment comme une boutique dès l'arrivée -->
+<section class="featured-sec">
+  <div class="wrap">
+    <div class="featured-hdr rv">
+      <div>
+        <div class="sec-eyebrow">En ce moment</div>
+        <h2 class="sec-h2" style="margin-bottom:0">Produits en vedette</h2>
+      </div>
+      <a href="#produits" class="featured-seeall">Tout voir <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="featured-scroll rv" id="featuredProducts" style="transition-delay:.05s">
+      <div class="ploading"><div class="spin"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="ftgrid">
+      <div class="ftbrand">
+        <a href="#" class="logo" style="color:#fff;margin-bottom:10px"><div class="ldot" id="footerLdot"><img src="https://i.ibb.co/fz1KR2gX/IMG-20260518-WA0080-2.jpg" alt="AfrikaYeelen" onerror='this.outerHTML="<i class=\"fas fa-shield-alt\"></i>"'></div><span id="footerSiteName">AfrikaYeelen</span></a>
+        <p id="footerDesc">Graphisme &amp; design, CV professionnels, dépannage informatique, formations digitales et solutions VPN/VPS. Le digital au service de votre réussite.</p>
+      </div>
+      <div class="ftcol"><h4>Services</h4><ul>
+        <li><a href="#produits"><i class="fas fa-chevron-right"></i> Graphisme &amp; Design</a></li>
+        <li><a href="#produits"><i class="fas fa-chevron-right"></i> Documents professionnels</a></li>
+        <li><a href="#produits"><i class="fas fa-chevron-right"></i> Informatique &amp; Dépannage</a></li>
+        <li><a href="#produits"><i class="fas fa-chevron-right"></i> Formations</a></li>
+        <li><a href="#produits"><i class="fas fa-chevron-right"></i> VPN &amp; VPS</a></li>
+      </ul></div>
+      <div class="ftcol"><h4>Contact</h4><ul>
+        <li><a href="mailto:afrikayeelen@gmail.com" id="footerEmail"><i class="fas fa-envelope"></i> <span id="footerEmailTxt">afrikayeelen@gmail.com</span></a></li>
+        <li><a href="tel:77691716" id="footerPhone1Link"><i class="fas fa-phone"></i> <span id="footerPhone1">77 69 17 16</span></a></li>
+        <li><a href="https://wa.me/22677691716" id="footerWaLink" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> <span id="footerWa">77 69 17 16</span></a></li>
+        <li><a href="#"><i class="fas fa-clock"></i> <span>4h – 15h (studio en plein air)</span></a></li>
+        <li><a href="#"><i class="fas fa-map-marker-alt"></i> <span id="footerAddr">Bobo-Dioulasso, Burkina Faso</span></a></li>
+      </ul></div>
+    </div>
+    <div class="ftbot">
+      <p id="footerCopy">&copy; 2026 AfrikaYeelen. Tous droits réservés.</p>
+      <div class="ftscs">
+        <a href="https://www.facebook.com/afrikayeelen?mibextid=ZbWKwL" id="ftFb" class="ftsc" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/22677691716" id="ftWa" class="ftsc" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/afrikayeelen?igsh=enoydnY0aGg0dHQy" id="ftIg" class="ftsc" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@AfrikaYeelen" id="ftYt" class="ftsc" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+        <a href="https://x.com/AfrikaPrint" id="ftX" class="ftsc" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+<!-- /PAGE: ACCUEIL -->
+
+
+<!-- PAGE: PRODUITS -->
+<div class="page" data-page="produits">
+<section id="produits" class="prodsec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-eyebrow">Nos offres</div>
+      <h2 class="sec-h2">Nos Produits &amp; Services</h2>
+      <p class="sec-sub">Solutions éprouvées à prix accessibles pour votre quotidien numérique en Afrique.</p>
+    </div>
+    <div class="cat-tabs-wrap rv" style="transition-delay:.05s">
+      <div class="cat-tabs" id="catTabs"></div>
+    </div>
+    <div id="prodcont"><div class="ploading"><div class="spin"></div><span>Chargement…</span></div></div>
+  </div>
+</section>
+</div>
+<!-- /PAGE: PRODUITS -->
+
+<!-- PAGE: PORTFOLIO -->
+<div class="page" data-page="portfolio">
+<section id="portfolio" class="prodsec">
+  <div class="wrap">
+
+    <!-- IDENTITÉ CIRCULAIRE -->
+    <div class="pf-hero rv">
+      <div class="pf-hero-av" id="pfHeroAv"><img src="https://i.ibb.co/fz1KR2gX/IMG-20260518-WA0080-2.jpg" alt="AfrikaYeelen" onerror='this.outerHTML="<i class=\"fas fa-shield-halved\"></i>"'></div>
+      <div class="pf-hero-name" id="pfHeroName">AfrikaYeelen</div>
+      <div class="pf-hero-sub"><i class="fas fa-circle"></i> <span id="pfHeroSub">Studio créatif · Bobo-Dioulasso</span></div>
+    </div>
+
+    <div class="rv">
+      <div class="sec-eyebrow">Nos réalisations</div>
+      <h2 class="sec-h2">Portfolio &amp; À propos</h2>
+      <p class="sec-sub">Un aperçu de nos créations, et tout ce qu'il faut savoir sur AfrikaYeelen.</p>
+    </div>
+
+    <!-- Galerie portfolio (dynamique — Firebase settings/portfolio) -->
+    <div class="portfolio-grid rv" id="portfolioGrid" style="transition-delay:.04s">
+      <div class="ploading"><div class="spin"></div><span>Chargement…</span></div>
+    </div>
+
+    <!-- Bloc info studio -->
+    <div class="info-block rv" style="transition-delay:.08s">
+      <h3><i class="fas fa-circle-info" style="color:var(--a);margin-right:7px"></i>À propos du studio</h3>
+      <p class="info-desc" id="aboutDesc">Graphisme &amp; design, CV professionnels, dépannage informatique, formations digitales et solutions VPN/VPS — AfrikaYeelen propose des services complets, rapides et accessibles pour tous vos besoins numériques.</p>
+      <div class="info-rows">
+        <div class="info-row"><i class="fas fa-phone"></i><span>77 69 17 16 · 73 66 91 04</span></div>
+        <div class="info-row"><i class="fas fa-clock"></i><span>Ouvert de 4h à 15h — studio en plein air</span></div>
+        <div class="info-row"><i class="fas fa-location-dot"></i><span id="aboutAddr">Bobo-Dioulasso, Burkina Faso</span></div>
+      </div>
+    </div>
+
+    <!-- NOS DOMAINES -->
+    <div class="rv" style="margin-top:32px" style="transition-delay:.1s">
+      <div class="sec-eyebrow">Nos domaines</div>
+      <h2 class="sec-h2">Tout ce qu'AfrikaYeelen vous propose</h2>
+    </div>
+    <div class="svc-showcase rv" style="transition-delay:.12s">
+      <div class="svc-show-card">
+        <div class="svc-show-icon" style="background:linear-gradient(135deg,#140BEA,#4A3FF2)"><i class="fas fa-palette"></i></div>
+        <h4>Graphisme &amp; Design</h4>
+        <ul class="svc-show-list">
+          <li><i class="fas fa-check"></i> Création de logos</li>
+          <li><i class="fas fa-check"></i> Affiches publicitaires (réseaux sociaux)</li>
+          <li><i class="fas fa-check"></i> Affiches d'anniversaire</li>
+          <li><i class="fas fa-check"></i> Badges personnalisés</li>
+        </ul>
+      </div>
+      <div class="svc-show-card">
+        <div class="svc-show-icon" style="background:linear-gradient(135deg,#28774D,#3DA06B)"><i class="fas fa-file-lines"></i></div>
+        <h4>Documents professionnels</h4>
+        <ul class="svc-show-list">
+          <li><i class="fas fa-check"></i> CV professionnels</li>
+          <li><i class="fas fa-check"></i> Lettres de motivation</li>
+          <li><i class="fas fa-check"></i> Mise en valeur de votre profil</li>
+        </ul>
+      </div>
+      <div class="svc-show-card">
+        <div class="svc-show-icon" style="background:linear-gradient(135deg,#0C08A8,#140BEA)"><i class="fas fa-laptop-medical"></i></div>
+        <h4>Informatique &amp; Solutions numériques</h4>
+        <ul class="svc-show-list">
+          <li><i class="fas fa-check"></i> Problème d'écran bleu</li>
+          <li><i class="fas fa-check"></i> Windows non activé</li>
+          <li><i class="fas fa-check"></i> Fichiers Office qui ne s'ouvrent pas</li>
+          <li><i class="fas fa-check"></i> PC ne reconnaissant pas téléphone/clé USB</li>
+          <li><i class="fas fa-check"></i> Protection &amp; sécurité informatique</li>
+        </ul>
+      </div>
+      <div class="svc-show-card">
+        <div class="svc-show-icon" style="background:linear-gradient(135deg,#7C6D9D,#9A8DB8)"><i class="fas fa-graduation-cap"></i></div>
+        <h4>Formations</h4>
+        <ul class="svc-show-list">
+          <li><i class="fas fa-check"></i> Design graphique</li>
+          <li><i class="fas fa-check"></i> Montage vidéo</li>
+          <li><i class="fas fa-check"></i> Rédaction de CV &amp; lettres de motivation</li>
+        </ul>
+      </div>
+      <div class="svc-show-card">
+        <div class="svc-show-icon" style="background:linear-gradient(135deg,#4A3FF2,#7C6D9D)"><i class="fas fa-server"></i></div>
+        <h4>Services avancés</h4>
+        <ul class="svc-show-list">
+          <li><i class="fas fa-check"></i> Applications &amp; logiciels Premium</li>
+          <li><i class="fas fa-check"></i> Solutions VPS &amp; VPN</li>
+          <li><i class="fas fa-check"></i> Connexion illimitée via nos serveurs</li>
+        </ul>
+      </div>
+      <div class="svc-show-card">
+        <div class="svc-show-icon" style="background:linear-gradient(135deg,var(--a),var(--a2))"><i class="fas fa-comment-dots"></i></div>
+        <h4>Un besoin sur-mesure ?</h4>
+        <p style="font-size:.82rem;color:var(--text2);line-height:1.7;margin-bottom:14px">Dites-nous simplement ce qu'il vous faut, on vous répond dans les plus brefs délais.</p>
+        <button class="hbtn hbtn-solid" style="width:100%;justify-content:center" onclick="window.tChat()"><i class="fas fa-paper-plane"></i> Discuter avec nous</button>
+      </div>
+    </div>
+    <div class="contact-strip rv" style="transition-delay:.14s">
+      <div class="contact-chip"><i class="fas fa-phone"></i> 77 69 17 16</div>
+      <div class="contact-chip"><i class="fas fa-phone"></i> 73 66 91 04</div>
+      <div class="contact-chip"><i class="fas fa-clock"></i> 4h – 15h</div>
+      <div class="contact-chip"><i class="fas fa-location-dot"></i> Studio en plein air</div>
+    </div>
+  </div>
+</section>
+
+<section id="temoignages" class="tsec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-eyebrow">Avis clients</div>
+      <h2 class="sec-h2">Ce que disent nos clients</h2>
+    </div>
+    <!-- Avis validés par l'admin depuis Firebase -->
+    <div class="tgrid" id="shopReviewsGrid">
+      <!-- chargé dynamiquement -->
+    </div>
+    <!-- Formulaire avis boutique -->
+    <div class="shop-review-form rv" style="transition-delay:.1s">
+      <h3><i class="fas fa-star" style="color:var(--gold);margin-right:6px"></i> Laisser un avis sur la boutique</h3>
+      <div class="star-selector" id="shopStarSelector">
+        <i class="fas fa-star" data-v="1"></i>
+        <i class="fas fa-star" data-v="2"></i>
+        <i class="fas fa-star" data-v="3"></i>
+        <i class="fas fa-star" data-v="4"></i>
+        <i class="fas fa-star" data-v="5"></i>
+      </div>
+      <textarea class="review-input" id="shopReviewText" placeholder="Partagez votre expérience avec AfrikaYeelen…"></textarea>
+      <button class="review-submit" id="shopReviewSubmit"><i class="fas fa-paper-plane"></i> Envoyer mon avis</button>
+      <div class="review-login-note" id="shopReviewNote"></div>
+    </div>
+  </div>
+</section>
+</div>
+<!-- /PAGE: PORTFOLIO -->
+
+<!-- PAGE: PARAMÈTRES -->
+<div class="page" data-page="parametres">
+<section id="parametres" class="prodsec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-eyebrow">Votre espace</div>
+      <h2 class="sec-h2">Paramètres</h2>
+    </div>
+
+    <!-- Non connecté -->
+    <div class="seccard-glass rv" id="loggedOutCard">
+      <div class="param-login-icon"><i class="fas fa-user-lock"></i></div>
+      <h3>Connectez-vous</h3>
+      <p>Accédez à votre compte pour suivre vos commandes, cumuler des points de fidélité et personnaliser votre expérience.</p>
+      <button class="hbtn hbtn-solid" style="justify-content:center" onclick="window.openAuth()"><i class="fas fa-sign-in-alt"></i> Connexion / Inscription</button>
+    </div>
+
+    <!-- Connecté : profil -->
+    <div class="seccard-glass rv" id="loggedInCard" style="display:none">
+      <div class="param-profile">
+        <div class="param-av" id="paramAv">?</div>
+        <div>
+          <div class="param-name" id="paramName">—</div>
+          <div class="param-email" id="paramEmail">—</div>
+        </div>
+      </div>
+      <button class="hbtn hbtn-ghost" style="width:100%;justify-content:center;margin-top:14px" id="paramLogout"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+    </div>
+
+    <!-- Points de fidélité -->
+    <div class="loyalty-card rv" id="loyaltyCard" style="display:none">
+      <div class="loyalty-icon"><i class="fas fa-gem"></i></div>
+      <div>
+        <div class="loyalty-pts"><span id="paramPoints">0</span> points</div>
+        <div class="loyalty-sub">1 point tous les 100 FCFA dépensés · cumulés à chaque commande</div>
+      </div>
+    </div>
+
+    <!-- Espace admin -->
+    <div class="admin-shortcut rv" id="adminShortcut" style="display:none">
+      <div class="admin-shortcut-icon"><i class="fas fa-user-shield"></i></div>
+      <div style="flex:1">
+        <div style="font-weight:800;font-size:.88rem">Espace Administrateur</div>
+        <div style="font-size:.76rem;color:var(--text3)">Produits, avis, utilisateurs, paniers…</div>
+      </div>
+      <a href="./admin.html" class="hbtn hbtn-solid" style="font-size:.78rem"><i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Historique commandes -->
+    <div class="info-block rv" id="orderHistoryBlock" style="display:none;margin-bottom:20px">
+      <h3><i class="fas fa-receipt" style="color:var(--a);margin-right:7px"></i>Mes commandes récentes</h3>
+      <div id="orderHistoryList"><p style="font-size:.82rem;color:var(--text3)">Aucune commande pour le moment.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+<!-- /PAGE: PARAMÈTRES -->
+
+
+
+<!-- FOOTER -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{getDatabase,ref,onValue,set,push,update,get}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const FB={apiKey:"AIzaSyAwNtglWFm8Lbar5BBpQca50vdn7NeFv8A",authDomain:"loukman-a5f84.firebaseapp.com",projectId:"loukman-a5f84",storageBucket:"loukman-a5f84.firebasestorage.app",messagingSenderId:"285301011696",appId:"1:285301011696:web:06f20632acd4ef87d6be35",databaseURL:"https://loukman-a5f84-default-rtdb.firebaseio.com"};
+const app=initializeApp(FB);
+
+/* ══════════════════════════════════════════════════════════
+   PAIEMENT LOMOPAY — via ton propre backend (Vercel)
+   Voir dossier anxhub-lomopay-backend/ fourni séparément :
+   - api/create-payment.js crée le paiement (clé secrète LomoPay
+     reste côté serveur, jamais dans ce fichier).
+   - api/webhook.js reçoit la confirmation signée de LomoPay et
+     met à jour Firebase de façon fiable, indépendamment du
+     navigateur de l'acheteur.
+   Tant que BACKEND_URL est vide, le bouton "Payer et recevoir"
+   fonctionne comme avant (commande directe par WhatsApp) — rien
+   ne casse.
+═══════════════════════════════════════════════════════════ */
+const BACKEND_URL=''; // ex: 'https://anxhub-backend.vercel.app'
+
+/**
+ * Demande à ton backend de créer une session de paiement LomoPay.
+ * Retourne l'URL de checkout à ouvrir, ou null si non configuré / échec
+ * (dans ce cas l'appelant retombe sur le flux WhatsApp direct).
+ */
+async function createPaymentSession(orderRef,amount,description){
+  if(!BACKEND_URL)return null;
+  try{
+    const returnUrl=window.location.origin+window.location.pathname+
+      `?pay_ref=${encodeURIComponent(orderRef)}`;
+    const body={
+      amount,
+      currency:'XOF',
+      description,
+      external_reference:orderRef,
+      return_url:returnUrl
+    };
+    if(currentUser&&currentUser.email)body.customer_email=currentUser.email;
+    if(currentUser&&currentUser.displayName)body.customer_name=currentUser.displayName;
+    const res=await fetch(BACKEND_URL+'/api/create-payment',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+    const json=await res.json();
+    if(!json||!json.success)throw new Error((json&&json.error)||'Réponse backend invalide');
+    return json.checkout_url||null;
+  }catch(e){
+    console.warn('Paiement LomoPay indisponible, retour au flux WhatsApp direct.',e);
+    return null;
+  }
+}
+
+/**
+ * Attend que Firebase confirme le paiement (mis à jour par le webhook côté
+ * serveur, indépendamment du navigateur). Renvoie l'objet commande dès que
+ * status devient 'paid'/'failed', ou null si on dépasse le délai d'attente.
+ */
+async function waitForOrderConfirmation(uid,orderKey,timeoutMs=25000,intervalMs=1500){
+  const start=Date.now();
+  while(Date.now()-start<timeoutMs){
+    try{
+      const snap=await get(ref(db,`orders/${uid}/${orderKey}`));
+      const order=snap.val();
+      if(order&&(order.status==='paid'||order.status==='failed'))return order;
+    }catch(e){/* on réessaie */}
+    await new Promise(r=>setTimeout(r,intervalMs));
+  }
+  return null;
+}
+const auth=getAuth(app);
+const db=getDatabase(app);
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('fr-FR')+' FCFA';
+
+/* ══ REVEAL (déclaré tôt : certains rendus démarrent immédiatement depuis le cache local) ══ */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ══ OPTIMISATION IMAGES (Cloudinary : format/qualité auto + taille limitée = chargement rapide) ══ */
+function optImg(url,width){
+  if(!url)return url;
+  if(url.includes('res.cloudinary.com')&&url.includes('/upload/')){
+    return url.replace('/upload/',`/upload/f_auto,q_auto,w_${width||600},c_limit/`);
+  }
+  return url;
+}
+
+/* ══ FADE-IN DOUX DES IMAGES (skeleton visible immédiatement, fondu à l'arrivée) ══ */
+function fadeInImg(img,url,width){
+  img.classList.add('img-fade');
+  const reveal=()=>img.classList.add('img-loaded');
+  img.addEventListener('load',reveal,{once:true});
+  img.addEventListener('error',reveal,{once:true});
+  if(url)img.src=optImg(url,width);
+  if(img.complete&&img.naturalWidth>0)reveal();
+  return img;
+}
+
+/* ══ LOADER ══ */
+let _loaderHidden=false;
+function hideLoader(){
+  if(_loaderHidden)return;_loaderHidden=true;
+  const l=$('loader');if(l)l.classList.add('hide');
+}
+setTimeout(hideLoader,2600); // filet de sécurité si les données tardent
+
+/* ══ CACHE LOCAL (affichage instantané au retour, données Firebase toujours la source de vérité) ══ */
+const LS_PREFIX='afrikaprint:';
+function lsGet(key){try{const v=localStorage.getItem(LS_PREFIX+key);return v?JSON.parse(v):null}catch(e){return null}}
+function lsSet(key,val){try{localStorage.setItem(LS_PREFIX+key,JSON.stringify(val))}catch(e){}}
+
+/* ══ TOAST ══ */
+function toast(msg,type='s'){
+  const box=$('toasts');
+  const t=document.createElement('div');t.className=`toast t${type}`;
+  const ic=document.createElement('i');ic.className=type==='s'?'fas fa-circle-check':type==='e'?'fas fa-circle-xmark':'fas fa-circle-info';
+  const sp=document.createElement('span');sp.textContent=msg;
+  t.append(ic,sp);box.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.parentNode&&box.removeChild(t),220)},2800);
+}
+
+/* ══ INFOS BOUTIQUE DYNAMIQUES depuis Firebase (avec cache local pour affichage instantané) ══ */
+function applyShopInfo(d){
+  if(!d)return;
+  if(d.name){
+    ['siteName','drawerSiteName','authSiteName','footerSiteName','brandName','pfHeroName'].forEach(id=>{const el=$(id);if(el)el.textContent=d.name});
+    document.title=`${d.name} — Studio Créatif & Digital`;
+  }
+  if(d.logo){
+    if($('brandAv')){$('brandAv').innerHTML=`<img alt="${d.name||'Logo'}"><span class="brand-dot"></span>`;fadeInImg($('brandAv').querySelector('img'),d.logo,80)}
+    if($('pfHeroAv')){$('pfHeroAv').innerHTML=`<img alt="${d.name||'Logo'}">`;fadeInImg($('pfHeroAv').querySelector('img'),d.logo,180)}
+    ['drawerLdot','authLdot','footerLdot'].forEach(id=>{
+      const el=$(id);if(!el)return;
+      el.innerHTML=`<img alt="${d.name||'Logo'}">`;
+      fadeInImg(el.querySelector('img'),d.logo,60);
+    });
+  }
+  if(d.tagline){if($('brandSub'))$('brandSub').textContent=d.tagline;if($('pfHeroSub'))$('pfHeroSub').textContent=d.tagline}
+  if(d.tagline&&$('heroTagline'))$('heroTagline').textContent=d.tagline;
+  if(d.description&&$('heroDesc'))$('heroDesc').textContent=d.description;
+  if(d.footerDesc&&$('footerDesc'))$('footerDesc').textContent=d.footerDesc;
+  if(d.clients&&$('heroStat1'))$('heroStat1').textContent=d.clients;
+  if(d.email){$('footerEmailTxt').textContent=d.email;$('footerEmail').href='mailto:'+d.email}
+  if(d.phone1){$('footerPhone1').textContent=d.phone1;$('footerPhone1Link').href='tel:'+d.phone1.replace(/\s/g,'')}
+  if(d.whatsapp){
+    $('footerWa').textContent=d.whatsapp;
+    const wa=d.whatsapp.replace(/\s|\+/g,'');
+    $('footerWaLink').href=`https://wa.me/${wa}`;
+    $('ftWa').href=`https://wa.me/${wa}`;
+  }
+  if(d.address){if($('footerAddr'))$('footerAddr').textContent=d.address;if($('aboutAddr'))$('aboutAddr').textContent=d.address}
+  if(d.description&&$('aboutDesc'))$('aboutDesc').textContent=d.description;
+  if(d.facebook&&$('ftFb'))$('ftFb').href=d.facebook;
+  if(d.instagram&&$('ftIg'))$('ftIg').href=d.instagram;
+  if(d.copy&&$('footerCopy'))$('footerCopy').textContent=d.copy;
+}
+const _cachedShopInfo=lsGet('shopInfo');
+if(_cachedShopInfo)applyShopInfo(_cachedShopInfo);
+onValue(ref(db,'settings/shopInfo'),snap=>{
+  const d=snap.val();if(!d)return;
+  lsSet('shopInfo',d);
+  applyShopInfo(d);
+});
+
+/* ══ NOTIFICATION BAR ══ */
+let nbTimer=null,nbData=null;
+function showNbar(){
+  if(!nbData||!nbData.visible)return;
+  $('nbtxt').textContent=nbData.text||'';
+  if(nbData.deadline){$('nbcd').classList.remove('hidden');startNbCountdown(nbData.deadline)}
+  else $('nbcd').classList.add('hidden');
+  $('nbar').classList.remove('hidden');
+}
+function startNbCountdown(deadline){
+  if(nbTimer)clearInterval(nbTimer);
+  function tick(){
+    const diff=new Date(deadline)-Date.now();
+    if(diff<=0){$('nbcdtime').textContent='Expiré';clearInterval(nbTimer);return}
+    const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    $('nbcdtime').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  tick();nbTimer=setInterval(tick,1000);
+}
+$('nbcl').addEventListener('click',()=>{$('nbar').classList.add('hidden');setTimeout(()=>showNbar(),30000)});
+onValue(ref(db,'settings/notification'),snap=>{nbData=snap.val()||{};showNbar()});
+
+/* ══ AUTH STATE ══ */
+let currentUser=null;
+onAuthStateChanged(auth,user=>{
+  currentUser=user;
+  const pw=$('profWrap'),lb=$('loginBtn'),dlb=$('drLoginBtn');
+  if(user){
+    pw.style.display='flex';lb.style.display='none';
+    const n=user.displayName||user.email.split('@')[0];
+    $('profAv').textContent=n.charAt(0).toUpperCase();
+    $('pdName').textContent=n;$('pdEmail').textContent=user.email;
+    dlb.innerHTML='<i class="fas fa-user-check"></i> Mon compte';
+    update(ref(db,'users/'+user.uid),{name:user.displayName||'',email:user.email,lastLogin:new Date().toISOString()}).catch(()=>{
+      // Le nœud n'existe pas encore : on le crée avec banned:false et points:0
+      set(ref(db,'users/'+user.uid),{name:user.displayName||'',email:user.email,lastLogin:new Date().toISOString(),banned:false,points:0});
+    });
+    loadCartFromFirebase(user.uid);
+  }else{
+    pw.style.display='none';lb.style.display='flex';
+    dlb.innerHTML='<i class="fas fa-user"></i> Connexion';
+    dlb.onclick=()=>{openAuth();window.dClose()};
+    Cart.clearAll();
+  }
+  renderParamPage(user);
+  renderCart();
+  updateShopReviewUI();
+  if(!_paymentReturnChecked){_paymentReturnChecked=true;checkPaymentReturn();}
+});
+let _paymentReturnChecked=false;
+
+/* ══ AUTH MODAL ══ */
+function openAuth(){$('aov').classList.add('on');document.body.style.overflow='hidden'}
+function closeAuth(){$('aov').classList.remove('on');document.body.style.overflow=''}
+window.openAuth=openAuth;
+$('loginBtn').addEventListener('click',openAuth);
+$('drLoginBtn').addEventListener('click',openAuth);
+$('acl').addEventListener('click',closeAuth);
+$('aov').addEventListener('click',e=>{if(e.target===$('aov'))closeAuth()});
+window.swTab=t=>{
+  ['login','signup'].forEach(x=>{$('t'+x).classList.remove('on');$('p'+x).classList.remove('on')});
+  $('t'+t).classList.add('on');$('p'+t).classList.add('on');
+};
+function authE(code){
+  return({'auth/user-not-found':'Compte introuvable.','auth/wrong-password':'Mot de passe incorrect.','auth/email-already-in-use':'Email déjà utilisé.','auth/invalid-email':'Email invalide.','auth/too-many-requests':'Trop de tentatives.','auth/invalid-credential':'Email ou mot de passe incorrect.'}[code]||'Une erreur est survenue.');
+}
+$('doLogin').addEventListener('click',async()=>{
+  const e=$('lemail').value.trim(),p=$('lpass').value;
+  $('lerr').textContent='';if(!e||!p){$('lerr').textContent='Remplissez tous les champs.';return}
+  $('doLogin').textContent='Connexion…';
+  try{
+    const cred=await signInWithEmailAndPassword(auth,e,p);
+    // Vérifier si banni
+    const snap=await get(ref(db,'users/'+cred.user.uid+'/banned'));
+    if(snap.val()===true){await signOut(auth);$('lerr').textContent='Compte suspendu. Contactez le support.';return}
+    toast('Connexion réussie 👋');closeAuth();
+  }catch(err){$('lerr').textContent=authE(err.code)}
+  $('doLogin').innerHTML='<i class="fas fa-sign-in-alt"></i> Se connecter';
+});
+$('doSignup').addEventListener('click',async()=>{
+  const n=$('sname').value.trim(),e=$('semail').value.trim(),p=$('spass').value;
+  $('serr').textContent='';if(!n||!e||!p){$('serr').textContent='Remplissez tous les champs.';return}
+  if(p.length<6){$('serr').textContent='Mot de passe min. 6 caractères.';return}
+  $('doSignup').textContent='Création…';
+  try{const c=await createUserWithEmailAndPassword(auth,e,p);await updateProfile(c.user,{displayName:n});toast('Compte créé ! Bienvenue 🎉');closeAuth();}
+  catch(err){$('serr').textContent=authE(err.code)}
+  $('doSignup').innerHTML='<i class="fas fa-user-plus"></i> Créer mon compte';
+});
+
+/* ══ PROFILE DROPDOWN ══ */
+document.addEventListener('click',e=>{if(!$('profWrap').contains(e.target))$('pdrop').classList.remove('on')});
+$('logoutBtn').addEventListener('click',async()=>{await signOut(auth);toast('Déconnecté.','i');$('pdrop').classList.remove('on')});
+
+/* ══ CATEGORY CONFIG (fallback icones) ══ */
+const CATS={
+  design:{icon:'fas fa-palette',grad:'linear-gradient(135deg,#140BEA,#4A3FF2)'},
+  documents:{icon:'fas fa-file-lines',grad:'linear-gradient(135deg,#28774D,#3DA06B)'},
+  informatique:{icon:'fas fa-laptop-medical',grad:'linear-gradient(135deg,#0C08A8,#140BEA)'},
+  formations:{icon:'fas fa-graduation-cap',grad:'linear-gradient(135deg,#7C6D9D,#9A8DB8)'},
+  avance:{icon:'fas fa-server',grad:'linear-gradient(135deg,#4A3FF2,#7C6D9D)'},
+  default:{icon:'fas fa-box',grad:'linear-gradient(135deg,var(--a),var(--a2))'},
+};
+
+/* ══ CATEGORIES DEPUIS FIREBASE ══ */
+let allCategories={};
+let activeCatFilter='all';
+let _loaderCatsReady=false,_loaderProdsReady=false;
+function _maybeHideLoader(){
+  if(_loaderCatsReady&&_loaderProdsReady)hideLoader();
+}
+// Affichage instantané depuis le cache local (si dispo) pendant que Firebase se connecte
+const _cachedCats=lsGet('categories');
+if(_cachedCats){allCategories=_cachedCats;buildCatTabs();_loaderCatsReady=true}
+onValue(ref(db,'settings/categories'),snap=>{
+  allCategories=snap.val()||{};
+  lsSet('categories',allCategories);
+  buildCatTabs();
+  renderProductsByCat();
+  _loaderCatsReady=true;_maybeHideLoader();
+});
+
+function buildCatTabs(){
+  const tabs=$('catTabs');
+  tabs.innerHTML='';
+  // Onglet "Tout"
+  const allTab=document.createElement('button');
+  allTab.className='cat-tab'+(activeCatFilter==='all'?' active':'');
+  allTab.innerHTML='<i class="fas fa-th-large"></i> Tout';
+  allTab.addEventListener('click',()=>{activeCatFilter='all';buildCatTabs();renderProductsByCat()});
+  tabs.appendChild(allTab);
+  // Onglets par catégorie
+  Object.entries(allCategories).sort((a,b)=>(a[1].order||99)-(b[1].order||99)).forEach(([id,cat])=>{
+    const tab=document.createElement('button');
+    tab.className='cat-tab'+(activeCatFilter===id?' active':'');
+    tab.innerHTML=`<i class="${cat.icon||'fas fa-tag'}"></i> ${cat.name||id}`;
+    tab.addEventListener('click',()=>{activeCatFilter=id;buildCatTabs();renderProductsByCat()});
+    tabs.appendChild(tab);
+  });
+}
+
+/* ══ PRODUCT COUNTDOWNS ══ */
+const cdTimers={};
+function startProductCountdown(id,deadline,el){
+  if(cdTimers[id])clearInterval(cdTimers[id]);
+  function tick(){
+    const diff=new Date(deadline)-Date.now();
+    if(diff<=0){el.textContent='Expiré';clearInterval(cdTimers[id]);return}
+    const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    el.textContent=`${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+  }
+  tick();cdTimers[id]=setInterval(tick,1000);
+}
+
+/* ══ STARS HELPER ══ */
+function renderStars(avg,total){
+  const full=Math.floor(avg),half=(avg-full)>=0.5;
+  let html='';
+  for(let i=1;i<=5;i++){
+    if(i<=full)html+='<i class="fas fa-star"></i>';
+    else if(i===full+1&&half)html+='<i class="fas fa-star-half-alt"></i>';
+    else html+='<i class="far fa-star"></i>';
+  }
+  return html+(total?` <span style="font-size:.68rem;color:var(--text3)">(${total} avis)</span>`:'');
+}
+
+/* ══ PRODUCT RATINGS CACHE ══ */
+let ratingsCache={};
+onValue(ref(db,'reviews'),snap=>{
+  ratingsCache={};
+  const data=snap.val()||{};
+  Object.values(data).forEach(r=>{
+    if(r.approved&&r.productId){
+      if(!ratingsCache[r.productId])ratingsCache[r.productId]={sum:0,count:0};
+      ratingsCache[r.productId].sum+=r.stars||0;
+      ratingsCache[r.productId].count++;
+    }
+  });
+});
+
+/* ══ PORTFOLIO (Firebase settings/portfolio, avec cache local) ══ */
+function renderPortfolioGrid(data){
+  const items=Object.values(data||{}).filter(it=>it&&it.image);
+  const grid=$('portfolioGrid');
+  if(!grid)return;
+  grid.innerHTML='';
+  if(!items.length){
+    grid.innerHTML='<div class="pf-empty"><i class="fas fa-images"></i>Aucune réalisation publiée pour le moment.<br>Revenez bientôt !</div>';
+    return;
+  }
+  items.forEach(it=>{
+    const el=document.createElement('div');el.className='pf-item';
+    const img=document.createElement('img');img.alt=it.title||'';img.loading='lazy';fadeInImg(img,it.image,500);
+    el.appendChild(img);
+    const ov=document.createElement('div');ov.className='pf-overlay';
+    ov.innerHTML=`${it.category?`<span class="pf-cat">${it.category}</span>`:''}${it.title?`<span class="pf-title">${it.title}</span>`:''}`;
+    el.appendChild(ov);
+    el.addEventListener('click',()=>openLightbox(it.image));
+    grid.appendChild(el);
+    io.observe(el);
+  });
+}
+const _cachedPortfolio=lsGet('portfolio');
+if(_cachedPortfolio)renderPortfolioGrid(_cachedPortfolio);
+onValue(ref(db,'settings/portfolio'),snap=>{
+  const data=snap.val()||{};
+  lsSet('portfolio',data);
+  renderPortfolioGrid(data);
+});
+
+/* ══ PRODUCTS FROM FIREBASE ══ */
+let allProductsData={};
+const _cachedProds=lsGet('products');
+if(_cachedProds){allProductsData=_cachedProds;_loaderProdsReady=true}
+if(_cachedCats||_cachedProds){renderProductsByCat();_maybeHideLoader();renderFeaturedProducts()}
+onValue(ref(db,'products'),snap=>{
+  allProductsData=snap.val()||{};
+  lsSet('products',allProductsData);
+  renderProductsByCat();
+  renderFeaturedProducts();
+  _loaderProdsReady=true;_maybeHideLoader();
+});
+
+function buildIcon(cat,p){
+  const iw=document.createElement('div');iw.className='svc-icon';iw.style.background=cat.grad;
+  const ie=document.createElement('i');ie.className=p.icon||cat.icon;iw.appendChild(ie);return iw;
+}
+
+/* ══ PRODUITS EN VEDETTE (accueil) ══ */
+function renderFeaturedProducts(){
+  const cont=$('featuredProducts');
+  if(!cont)return;
+  const prods=Object.entries(allProductsData).map(([id,p])=>({id,...p})).filter(p=>p.active!==false);
+  if(!prods.length){
+    cont.innerHTML='<p style="font-size:.83rem;color:var(--text3);padding:10px 0">Les produits arrivent bientôt…</p>';
+    return;
+  }
+  // Priorité aux produits avec badge (Populaire/Nouveau/Exclusif…), puis le reste par ordre
+  const withBadge=prods.filter(p=>p.badge).sort((a,b)=>(a.order||99)-(b.order||99));
+  const withoutBadge=prods.filter(p=>!p.badge).sort((a,b)=>(a.order||99)-(b.order||99));
+  const featured=[...withBadge,...withoutBadge].slice(0,8);
+  cont.innerHTML='';
+  featured.forEach(p=>{
+    const fbCat=allCategories[p.category];
+    const cat=fbCat?{icon:fbCat.icon||'fas fa-tag',grad:fbCat.grad||`linear-gradient(135deg,var(--a),var(--a2))`}:(CATS[p.category]||CATS.default);
+    const card=document.createElement('div');card.className='feat-card';
+    if(p.badge){
+      const b=document.createElement('span');const cls={Populaire:'bp',Nouveau:'bn',Exclusif:'be','Gain Garanti':'bg'}[p.badge]||'bg';
+      b.className=`feat-card-badge ${cls}`;b.textContent=p.badge;card.appendChild(b);
+    }
+    if(p.image){
+      const img=document.createElement('img');img.className='feat-card-img';img.alt=p.name||'';img.loading='lazy';
+      fadeInImg(img,p.image,260);
+      card.appendChild(img);
+    }else{
+      const iw=document.createElement('div');iw.className='feat-card-icon';iw.style.background=cat.grad;
+      iw.innerHTML=`<i class="${p.icon||cat.icon}"></i>`;card.appendChild(iw);
+    }
+    const body=document.createElement('div');body.className='feat-card-body';
+    body.innerHTML=`<div class="feat-card-name">${p.name||''}</div><div class="feat-card-price">${Number(p.price||0).toLocaleString('fr-FR')} <span style="font-size:.62rem;color:var(--text3);font-weight:600">FCFA</span></div>`;
+    card.appendChild(body);
+    card.addEventListener('click',()=>window.openProductPage(p.id));
+    cont.appendChild(card);
+  });
+}
+
+function buildProductCard(p,idx){
+  // Résoudre la catégorie : d'abord Firebase categories, sinon CATS fallback
+  const fbCat=allCategories[p.category];
+  const cat=fbCat?{icon:fbCat.icon||'fas fa-tag',grad:fbCat.grad||`linear-gradient(135deg,var(--a),var(--a2))`}:(CATS[p.category]||CATS.default);
+  const card=document.createElement('div');
+  card.className=`svc ${p.wide?'b2':'b1'} rv`;
+  card.style.transitionDelay=`${idx*.04}s`;
+  if(p.badge){const b=document.createElement('span');const cls={Populaire:'bp',Nouveau:'bn',Exclusif:'be','Gain Garanti':'bg'}[p.badge]||'bg';b.className=`sbadge ${cls}`;b.textContent=p.badge;card.appendChild(b)}
+  if(p.image){
+    const img=document.createElement('img');img.className='svc-img';img.alt=p.name||'';img.loading='lazy';
+    img.onerror=()=>{img.remove();card.insertBefore(buildIcon(cat,p),card.firstChild)};
+    fadeInImg(img,p.image,420);
+    card.appendChild(img);
+  }else{
+    const bg=document.createElement('i');bg.className=`svc-bg ${p.icon||cat.icon}`;bg.setAttribute('aria-hidden','true');card.appendChild(bg);
+    card.appendChild(buildIcon(cat,p));
+  }
+  const nm=document.createElement('div');nm.className='sname';nm.textContent=p.name||'';card.appendChild(nm);
+  const rr=ratingsCache[p.id];
+  if(rr&&rr.count>0){
+    const avg=rr.sum/rr.count;
+    const rv2=document.createElement('div');rv2.className='svc-rating';
+    rv2.innerHTML=`<span class="stars-sm">${renderStars(avg,0)}</span><span class="rating-count">${avg.toFixed(1)} (${rr.count})</span>`;
+    card.appendChild(rv2);
+  }
+  if(p.promo){const pr=document.createElement('div');pr.className='spromo';pr.innerHTML=`<i class="fas fa-tag"></i> ${p.promo}`;card.appendChild(pr)}
+  if(p.promoDeadline){
+    const cd=document.createElement('div');cd.className='svc-countdown';
+    const tm=document.createElement('span');tm.className='scd-time';
+    cd.innerHTML=`<i class="fas fa-clock"></i><span>Expire dans : </span>`;
+    cd.appendChild(tm);card.appendChild(cd);
+    startProductCountdown(p.id,p.promoDeadline,tm);
+  }
+  if(p.tags&&p.tags.length){const td=document.createElement('div');td.className='stags';p.tags.forEach(tg=>{const ts=document.createElement('span');ts.className='stag';ts.textContent=tg;td.appendChild(ts)});card.appendChild(td)}
+  const pr2=document.createElement('div');pr2.className='spr';
+  pr2.innerHTML=`<span class="sprice">${Number(p.price).toLocaleString('fr-FR')}</span><span class="sunit">${p.unit?'FCFA '+p.unit:'FCFA'}</span>`;
+  card.appendChild(pr2);
+  if(p.note){const no=document.createElement('div');no.className='snote';no.textContent=p.note;card.appendChild(no)}
+  const detBtn=document.createElement('button');
+  detBtn.style.cssText='display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:7px;border-radius:8px;font-size:.76rem;font-weight:600;color:var(--text2);background:var(--bg2);border:1.5px solid var(--border);cursor:pointer;margin-top:5px;transition:.18s;font-family:inherit';
+  detBtn.innerHTML='<i class="fas fa-info-circle"></i> Voir détails & avis';
+  detBtn.addEventListener('mouseover',()=>{detBtn.style.borderColor='var(--a)';detBtn.style.color='var(--a)'});
+  detBtn.addEventListener('mouseout',()=>{detBtn.style.borderColor='var(--border)';detBtn.style.color='var(--text2)'});
+  detBtn.addEventListener('click',e=>{e.stopPropagation();window.openProductPage(p.id)});
+  card.appendChild(detBtn);
+  const variants=p.variants?p.variants:[{id:p.id,name:p.name,price:p.price}];
+  variants.forEach(v=>{
+    if(currentUser){
+      const btn=document.createElement('button');btn.className='atc';
+      btn.innerHTML=`<i class="fas fa-plus"></i> <span>${v.label||'Ajouter au panier'}</span>`;
+      btn.dataset.id=v.id||p.id;btn.dataset.name=v.name||p.name;btn.dataset.price=v.price||p.price;
+      card.appendChild(btn);
+    }else{
+      const btn=document.createElement('button');btn.className='atc-locked';
+      btn.innerHTML='<i class="fas fa-lock"></i> Connectez-vous pour commander';
+      btn.addEventListener('click',openAuth);
+      card.appendChild(btn);
+    }
+  });
+  return card;
+}
+
+function renderProductsByCat(){
+  const cont=$('prodcont');
+  cont.style.opacity='0';
+  if(!allProductsData||Object.keys(allProductsData).length===0){
+    cont.innerHTML='<div class="ploading" style="flex-direction:column"><i class="fas fa-box-open" style="font-size:2rem;opacity:.3"></i><span>Aucun service disponible.</span></div>';
+    requestAnimationFrame(()=>cont.style.opacity='1');
+    return;
+  }
+  const prods=Object.entries(allProductsData).map(([id,p])=>({id,...p})).filter(p=>p.active!==false).sort((a,b)=>(a.order||99)-(b.order||99));
+  $('statprod').textContent=prods.length;
+  cont.innerHTML='';
+
+  if(activeCatFilter==='all'){
+    // Grouper par catégorie Firebase si disponible, sinon tout en une grille
+    const hasCats=Object.keys(allCategories).length>0;
+    if(hasCats){
+      const groups={};
+      prods.forEach(p=>{
+        const cid=p.category||'default';
+        if(!groups[cid])groups[cid]=[];
+        groups[cid].push(p);
+      });
+      // Catégories connues dans l'ordre défini
+      const catOrder=Object.entries(allCategories).sort((a,b)=>(a[1].order||99)-(b[1].order||99)).map(e=>e[0]);
+      // Catégories non référencées en dernier
+      const allKeys=[...new Set([...catOrder,...Object.keys(groups)])];
+      allKeys.forEach(cid=>{
+        if(!groups[cid]||groups[cid].length===0)return;
+        const fbCat=allCategories[cid];
+        const catName=fbCat?fbCat.name:(CATS[cid]?cid:'Autres');
+        const catIcon=fbCat?fbCat.icon:(CATS[cid]?CATS[cid].icon:'fas fa-tag');
+        const catGrad=fbCat?fbCat.grad:(CATS[cid]?CATS[cid].grad:'linear-gradient(135deg,var(--a),var(--a2))');
+        const sec=document.createElement('div');sec.className='cat-section rv';
+        const title=document.createElement('div');title.className='cat-section-title';
+        title.innerHTML=`<i class="${catIcon}" style="background:${catGrad}"></i>${catName}`;
+        sec.appendChild(title);
+        const bento=document.createElement('div');bento.className='bento';
+        groups[cid].forEach((p,idx)=>{bento.appendChild(buildProductCard(p,idx))});
+        sec.appendChild(bento);
+        cont.appendChild(sec);
+      });
+    }else{
+      // Pas de catégories définies : grille simple
+      const bento=document.createElement('div');bento.className='bento';
+      prods.forEach((p,idx)=>bento.appendChild(buildProductCard(p,idx)));
+      cont.appendChild(bento);
+    }
+  }else{
+    // Filtre actif : seulement les produits de cette catégorie
+    const filtered=prods.filter(p=>(p.category||'default')===activeCatFilter);
+    if(!filtered.length){
+      cont.innerHTML='<div class="ploading" style="flex-direction:column"><i class="fas fa-box-open" style="font-size:2rem;opacity:.3"></i><span>Aucun service dans cette catégorie.</span></div>';
+      requestAnimationFrame(()=>cont.style.opacity='1');
+      return;
+    }
+    const bento=document.createElement('div');bento.className='bento';
+    filtered.forEach((p,idx)=>bento.appendChild(buildProductCard(p,idx)));
+    cont.appendChild(bento);
+  }
+  attachATC();
+  cont.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  requestAnimationFrame(()=>cont.style.opacity='1');
+}
+
+/* ══ FORMATAGE RICHE (description produit) ══ */
+// Supporte : **gras**, *italique*, > citation, listes "- item", et paragraphes.
+// Le texte brut est échappé avant tout formatage (pas d'injection HTML possible).
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function formatRichText(raw){
+  if(!raw)return '';
+  const paragraphs=escapeHtml(raw).split(/\n{2,}/);
+  return paragraphs.map(block=>{
+    const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
+    if(!lines.length)return '';
+    // Bloc citation : toutes les lignes commencent par >
+    if(lines.every(l=>l.startsWith('&gt;')||l.startsWith('>'))){
+      const txt=lines.map(l=>l.replace(/^(&gt;|>)\s?/,'')).join('<br>');
+      return `<blockquote class="rt-quote">${inlineFormat(txt)}</blockquote>`;
+    }
+    // Liste à puces : toutes les lignes commencent par "- " ou "• "
+    if(lines.every(l=>/^(-|•)\s/.test(l))){
+      const items=lines.map(l=>`<li>${inlineFormat(l.replace(/^(-|•)\s/,''))}</li>`).join('');
+      return `<ul class="rt-list">${items}</ul>`;
+    }
+    return `<p class="rt-p">${lines.map(inlineFormat).join('<br>')}</p>`;
+  }).join('');
+}
+function inlineFormat(s){
+  return s
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>');
+}
+
+/* ══ PAGE PRODUIT (page entière) ══ */
+let currentDetId=null;
+window.openProductPage=function(pid){
+  currentDetId=pid;
+  const p=allProductsData[pid];if(!p)return;
+  const fbCat=allCategories[p.category];
+  const cat=fbCat?{icon:fbCat.icon||'fas fa-tag',grad:fbCat.grad||`linear-gradient(135deg,var(--a),var(--a2))`}:(CATS[p.category]||CATS.default);
+  const fiche=$('pdetFiche');fiche.innerHTML='';
+
+  // ── COUVERTURE ──
+  const cover=$('pdetCover');
+  const coverImgRaw=p.cover||p.image||'';
+  const coverImg=optImg(coverImgRaw,900);
+  cover.classList.add('img-fade');cover.classList.remove('img-loaded');
+  if(coverImg){
+    const pre=new Image();
+    pre.onload=()=>{cover.style.background=`url('${coverImg}') center/cover`;cover.classList.add('img-loaded')};
+    pre.onerror=()=>{cover.style.background=cat.grad;cover.classList.add('img-loaded')};
+    pre.src=coverImg;
+  }else{cover.style.background=cat.grad;cover.classList.add('img-loaded')}
+
+  // ── ICÔNE / LOGO SUR LA COUVERTURE ──
+  const iconWrap=document.createElement('div');iconWrap.className='pdet-icon-float';
+  iconWrap.style.background=cat.grad;
+  iconWrap.innerHTML=`<i class="${p.icon||cat.icon}"></i>`;
+  fiche.appendChild(iconWrap);
+
+  // Nom + prix + tags
+  const nm=document.createElement('div');nm.className='det-name';nm.textContent=p.name||'';fiche.appendChild(nm);
+  const pr=document.createElement('div');pr.className='det-price';pr.textContent=Number(p.price).toLocaleString('fr-FR');fiche.appendChild(pr);
+  const un=document.createElement('div');un.className='det-unit';un.textContent=p.unit?'FCFA '+p.unit:'FCFA';fiche.appendChild(un);
+  if(p.tags&&p.tags.length){const td=document.createElement('div');td.className='det-tags stags';p.tags.forEach(tg=>{const ts=document.createElement('span');ts.className='stag';ts.textContent=tg;td.appendChild(ts)});fiche.appendChild(td)}
+
+  // ATC
+  if(currentUser){
+    const btn=document.createElement('button');btn.className='atc';
+    btn.innerHTML=`<i class="fas fa-plus"></i> Ajouter au panier`;
+    btn.style.marginBottom='0';
+    btn.addEventListener('click',()=>{Cart.add(pid,p.name,parseInt(p.price));syncC();toast(p.name+' ajouté !');});
+    fiche.appendChild(btn);
+  }else{
+    const btn=document.createElement('button');btn.className='atc-locked';
+    btn.innerHTML='<i class="fas fa-lock"></i> Connectez-vous pour commander';
+    btn.addEventListener('click',()=>{openAuth()});
+    fiche.appendChild(btn);
+  }
+
+  // Description formatée
+  if(p.description){
+    const dv2=document.createElement('div');dv2.className='det-divider';fiche.appendChild(dv2);
+    const dt=document.createElement('div');dt.className='det-sec-title';dt.innerHTML='<i class="fas fa-align-left" style="color:var(--a)"></i> Description';
+    fiche.appendChild(dt);
+    const ds=document.createElement('div');ds.className='rt-content';ds.innerHTML=formatRichText(p.description);
+    fiche.appendChild(ds);
+  }
+
+  // Galerie
+  const gallery=[];
+  if(p.gallery&&Array.isArray(p.gallery))p.gallery.forEach(u=>{if(u)gallery.push(u)});
+  if(gallery.length){
+    const dv3=document.createElement('div');dv3.className='det-divider';fiche.appendChild(dv3);
+    const gt=document.createElement('div');gt.className='det-sec-title';gt.innerHTML='<i class="fas fa-images" style="color:var(--a)"></i> Galerie';
+    fiche.appendChild(gt);
+    const galDiv=document.createElement('div');galDiv.className='det-gallery';
+    const mainImg=document.createElement('img');mainImg.className='det-gallery-main';mainImg.alt=p.name||'';mainImg.dataset.full=gallery[0];
+    fadeInImg(mainImg,gallery[0],700);
+    mainImg.addEventListener('click',()=>openLightbox(mainImg.dataset.full));
+    galDiv.appendChild(mainImg);
+    if(gallery.length>1){
+      const thumbs=document.createElement('div');thumbs.className='det-gallery-thumbs';
+      gallery.forEach((url,i)=>{
+        const th=document.createElement('img');th.className='det-thumb'+(i===0?' active':'');
+        th.alt='';th.loading='lazy';fadeInImg(th,url,90);
+        th.addEventListener('click',()=>{
+          mainImg.classList.remove('img-loaded');mainImg.dataset.full=url;fadeInImg(mainImg,url,700);
+          thumbs.querySelectorAll('.det-thumb').forEach(t=>t.classList.remove('active'));
+          th.classList.add('active');
+        });
+        thumbs.appendChild(th);
+      });
+      galDiv.appendChild(thumbs);
+    }
+    fiche.appendChild(galDiv);
+  }
+
+  // Divider + avis
+  const dv=document.createElement('div');dv.className='det-divider';fiche.appendChild(dv);
+  const rt=document.createElement('div');rt.className='det-sec-title';rt.innerHTML='<i class="fas fa-star" style="color:var(--gold)"></i> Avis clients';
+  fiche.appendChild(rt);
+  const ratingSum=document.createElement('div');ratingSum.id='detRatingSummary';fiche.appendChild(ratingSum);
+  const rvList=document.createElement('div');rvList.id='detReviewsList';fiche.appendChild(rvList);
+  const wrDiv=document.createElement('div');wrDiv.className='write-review';
+  wrDiv.innerHTML=`
+    <h4>Écrire un avis</h4>
+    <div class="star-selector" id="detStars">
+      <i class="fas fa-star" data-v="1"></i><i class="fas fa-star" data-v="2"></i>
+      <i class="fas fa-star" data-v="3"></i><i class="fas fa-star" data-v="4"></i><i class="fas fa-star" data-v="5"></i>
+    </div>
+    <textarea class="review-input" id="detReviewText" placeholder="Partagez votre expérience avec ce service…"></textarea>
+    <button class="review-submit" id="detReviewSubmit"><i class="fas fa-paper-plane"></i> Envoyer (en attente de validation)</button>
+    <div class="review-login-note" id="detReviewNote">${currentUser?'':'<i class="fas fa-lock"></i> Connectez-vous pour laisser un avis.'}</div>
+  `;
+  fiche.appendChild(wrDiv);
+  let detStarsVal=0;
+  setTimeout(()=>{
+    document.querySelectorAll('#detStars i').forEach(star=>{
+      star.addEventListener('click',()=>{
+        detStarsVal=parseInt(star.dataset.v);
+        document.querySelectorAll('#detStars i').forEach((s,i)=>s.classList.toggle('active',i<detStarsVal));
+      });
+      star.addEventListener('mouseover',()=>{
+        const v=parseInt(star.dataset.v);
+        document.querySelectorAll('#detStars i').forEach((s,i)=>s.style.color=i<v?'var(--gold)':'var(--text3)');
+      });
+      star.addEventListener('mouseout',()=>{
+        document.querySelectorAll('#detStars i').forEach((s,i)=>s.style.color=i<detStarsVal?'var(--gold)':'var(--text3)');
+      });
+    });
+    const sb=$('detReviewSubmit');
+    if(sb)sb.addEventListener('click',async()=>{
+      if(!currentUser){openAuth();return}
+      const txt=$('detReviewText').value.trim();
+      if(!detStarsVal){toast('Choisissez un nombre d\'étoiles.','w');return}
+      if(!txt){toast('Écrivez votre avis.','w');return}
+      sb.innerHTML='<div class="spin" style="width:16px;height:16px;border-width:2px"></div>';
+      await push(ref(db,'reviews'),{
+        productId:pid,userId:currentUser.uid,
+        author:currentUser.displayName||currentUser.email.split('@')[0],
+        stars:detStarsVal,text:txt,
+        approved:false,date:new Date().toISOString()
+      });
+      toast('Avis envoyé ! En attente de validation ✅');
+      $('detReviewText').value='';detStarsVal=0;
+      document.querySelectorAll('#detStars i').forEach(s=>s.classList.remove('active'));
+      sb.innerHTML='<i class="fas fa-paper-plane"></i> Envoyer (en attente de validation)';
+    });
+  },50);
+  loadProductReviews(pid,ratingSum,rvList);
+
+  // Affiche la page produit (masque toutes les autres pages)
+  const active=pageEls.find(pg=>pg.classList.contains('active'));
+  if(active&&active.dataset.page!=='produit-detail')_lastPageBeforeProduct=active.dataset.page;
+  pageEls.forEach(pg=>pg.classList.toggle('active',pg.dataset.page==='produit-detail'));
+  setActiveBn('');
+  $('hdr').classList.add('hdr-hidden');
+  window.scrollTo({top:0,behavior:'auto'});
+};
+
+let _lastPageBeforeProduct='produits';
+window.closeProductPage=function(){
+  currentDetId=null;
+  window.switchPage(_lastPageBeforeProduct||'produits');
+};
+function openLightbox(src){$('lbImg').src=src;$('lightbox').classList.add('on')}
+function closeLightbox(){$('lightbox').classList.remove('on')}
+$('lbClose').addEventListener('click',closeLightbox);
+$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))closeLightbox()});
+
+function loadProductReviews(pid,summaryEl,listEl){
+  onValue(ref(db,'reviews'),snap=>{
+    const data=snap.val()||{};
+    const reviews=Object.values(data).filter(r=>r.productId===pid&&r.approved);
+    listEl.innerHTML='';
+    if(!reviews.length){
+      listEl.innerHTML='<div class="no-reviews"><i class="fas fa-comment-slash" style="font-size:1.5rem;opacity:.3;display:block;margin-bottom:8px"></i>Aucun avis pour ce service encore.</div>';
+      summaryEl.innerHTML='';return;
+    }
+    const avg=reviews.reduce((s,r)=>s+(r.stars||0),0)/reviews.length;
+    summaryEl.innerHTML=`
+      <div class="det-rating-summary">
+        <div class="det-score">${avg.toFixed(1)}</div>
+        <div>
+          <div class="det-stars" style="color:var(--gold)">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</div>
+          <div class="det-nreviews">${reviews.length} avis validé${reviews.length>1?'s':''}</div>
+        </div>
+      </div>`;
+    reviews.sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach(r=>{
+      const d=document.createElement('div');d.className='review-card';
+      d.innerHTML=`
+        <div class="review-top">
+          <span class="review-author">${r.author||'Anonyme'}</span>
+          <span class="review-date">${new Date(r.date).toLocaleDateString('fr-FR')}</span>
+        </div>
+        <div class="review-stars">${'★'.repeat(r.stars||0)}${'☆'.repeat(5-(r.stars||0))}</div>
+        <div class="review-text">${r.text||''}</div>`;
+      listEl.appendChild(d);
+    });
+  });
+}
+
+/* ══ SHOP REVIEWS (avis boutique) ══ */
+let shopStarsVal=0;
+function updateShopReviewUI(){
+  $('shopReviewNote').innerHTML=currentUser?'':'<i class="fas fa-lock"></i> Connectez-vous pour laisser un avis.';
+}
+document.querySelectorAll('#shopStarSelector i').forEach(star=>{
+  star.addEventListener('click',()=>{
+    shopStarsVal=parseInt(star.dataset.v);
+    document.querySelectorAll('#shopStarSelector i').forEach((s,i)=>s.classList.toggle('active',i<shopStarsVal));
+  });
+  star.addEventListener('mouseover',()=>{
+    const v=parseInt(star.dataset.v);
+    document.querySelectorAll('#shopStarSelector i').forEach((s,i)=>s.style.color=i<v?'var(--gold)':'var(--text3)');
+  });
+  star.addEventListener('mouseout',()=>{
+    document.querySelectorAll('#shopStarSelector i').forEach((s,i)=>s.style.color=i<shopStarsVal?'var(--gold)':'var(--text3)');
+  });
+});
+$('shopReviewSubmit').addEventListener('click',async()=>{
+  if(!currentUser){openAuth();return}
+  const txt=$('shopReviewText').value.trim();
+  if(!shopStarsVal){toast('Choisissez un nombre d\'étoiles.','w');return}
+  if(!txt){toast('Écrivez votre avis.','w');return}
+  $('shopReviewSubmit').innerHTML='<div class="spin" style="width:16px;height:16px;border-width:2px"></div>';
+  await push(ref(db,'shopReviews'),{
+    userId:currentUser.uid,
+    author:currentUser.displayName||currentUser.email.split('@')[0],
+    stars:shopStarsVal,text:txt,
+    approved:false,date:new Date().toISOString()
+  });
+  toast('Merci pour votre avis ! En attente de validation ✅');
+  $('shopReviewText').value='';shopStarsVal=0;
+  document.querySelectorAll('#shopStarSelector i').forEach(s=>s.classList.remove('active'));
+  $('shopReviewSubmit').innerHTML='<i class="fas fa-paper-plane"></i> Envoyer mon avis';
+});
+
+// Charger avis boutique validés
+onValue(ref(db,'shopReviews'),snap=>{
+  const data=snap.val()||{};
+  const reviews=Object.values(data).filter(r=>r.approved);
+  const grid=$('shopReviewsGrid');grid.innerHTML='';
+  if(!reviews.length){
+    grid.innerHTML='<div style="color:var(--text3);font-size:.85rem;text-align:center;padding:20px;grid-column:1/-1">Soyez le premier à laisser un avis !</div>';
+    return;
+  }
+  reviews.sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6).forEach(r=>{
+    const colors=['linear-gradient(135deg,var(--a),var(--a2))','linear-gradient(135deg,#7C6D9D,#5A4D7A)','linear-gradient(135deg,#28774D,#3DA06B)','linear-gradient(135deg,#8A8A22,#DCDB57)'];
+    const col=colors[r.author.charCodeAt(0)%colors.length];
+    const card=document.createElement('div');card.className='tcard rv';
+    card.innerHTML=`
+      <div class="tq">"</div>
+      <p class="ttxt">${r.text}</p>
+      <div class="tauth">
+        <div class="tav" style="background:${col}">${(r.author||'?').charAt(0).toUpperCase()}</div>
+        <div>
+          <div class="tname">${r.author||'Anonyme'}</div>
+          <div class="trole">${new Date(r.date).toLocaleDateString('fr-FR')}</div>
+          <div class="tstars">${'★'.repeat(r.stars||0)}${'☆'.repeat(5-(r.stars||0))}</div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+    io.observe(card);
+  });
+});
+
+/* ══ CART ══ */
+const Cart=(()=>{
+  let items=[],discount=0,promoCode='';
+  const sub=()=>items.reduce((s,i)=>s+i.price*i.qty,0);
+  const total=()=>Math.max(0,sub()-Math.round(sub()*discount/100));
+  const count=()=>items.reduce((s,i)=>s+i.qty,0);
+  const add=(id,name,price)=>{const ex=items.find(i=>i.id===id);ex?ex.qty++:items.push({id,name,price,qty:1});persist()};
+  const remove=id=>{items=items.filter(i=>i.id!==id);persist()};
+  const setPromo=(d,code)=>{discount=d;promoCode=code;persist()};
+  const clearAll=()=>{items=[];discount=0;promoCode='';persist()};
+  const loadRaw=(rawItems,d,code)=>{items=Array.isArray(rawItems)?rawItems:[];discount=d||0;promoCode=code||''};
+  function persist(){
+    if(!currentUser)return;
+    set(ref(db,'carts/'+currentUser.uid),{items,discount,promoCode,updatedAt:new Date().toISOString(),email:currentUser.email}).catch(()=>{});
+  }
+  return{add,remove,all:()=>[...items],sub,total,count,setPromo,getDiscount:()=>discount,getCode:()=>promoCode,clearAll,loadRaw,persist};
+})();
+
+/* Charge le panier centralisé depuis Firebase à la connexion */
+function loadCartFromFirebase(uid){
+  get(ref(db,'carts/'+uid)).then(snap=>{
+    const d=snap.val();
+    if(d&&d.items){Cart.loadRaw(d.items,d.discount,d.promoCode)}
+    renderCart();
+  }).catch(()=>{});
+}
+
+/* ══ PARAMÈTRES (compte, admin, points de fidélité) ══ */
+const SUPER_ADMIN_EMAIL='bassoleloukman@gmail.com';
+let shopAdminsList={};
+onValue(ref(db,'settings/admins'),snap=>{shopAdminsList=snap.val()||{};if(currentUser)renderParamPage(currentUser)});
+function isUserAdmin(email){
+  if(!email)return false;
+  if(email===SUPER_ADMIN_EMAIL)return true;
+  return Object.values(shopAdminsList).some(a=>a.email===email);
+}
+let paramListenersUid=null;
+function renderParamPage(user){
+  const outCard=$('loggedOutCard'),inCard=$('loggedInCard'),loyalty=$('loyaltyCard'),adminSC=$('adminShortcut'),orderBlock=$('orderHistoryBlock');
+  if(!outCard)return;
+  if(!user){
+    outCard.style.display='block';inCard.style.display='none';loyalty.style.display='none';adminSC.style.display='none';orderBlock.style.display='none';
+    paramListenersUid=null;
+    return;
+  }
+  outCard.style.display='none';inCard.style.display='block';loyalty.style.display='flex';orderBlock.style.display='block';
+  const n=user.displayName||user.email.split('@')[0];
+  $('paramAv').textContent=n.charAt(0).toUpperCase();
+  $('paramName').textContent=n;
+  $('paramEmail').textContent=user.email;
+  adminSC.style.display=isUserAdmin(user.email)?'flex':'none';
+  if(paramListenersUid===user.uid)return; // évite les doublons d'écouteurs
+  paramListenersUid=user.uid;
+  onValue(ref(db,'users/'+user.uid+'/points'),snap=>{if($('paramPoints'))$('paramPoints').textContent=snap.val()||0});
+  onValue(ref(db,'orders/'+user.uid),snap=>{
+    const data=snap.val()||{};
+    const list=Object.entries(data).map(([id,o])=>({id,...o})).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
+    const cont=$('orderHistoryList');if(!cont)return;
+    if(!list.length){cont.innerHTML='<p style="font-size:.82rem;color:var(--text3)">Aucune commande pour le moment.</p>';return}
+    cont.innerHTML='';
+    list.forEach(o=>{
+      const d=document.createElement('div');d.className='order-item';
+      d.innerHTML=`<div class="order-item-top"><span>${fmt(o.total||0)}</span><span class="order-item-date">${o.date?new Date(o.date).toLocaleDateString('fr-FR'):''}</span></div><div class="order-item-items">${(o.items||[]).map(i=>i.name+' ×'+i.qty).join(', ')}</div>`;
+      cont.appendChild(d);
+    });
+  });
+}
+$('paramLogout')?.addEventListener('click',async()=>{await signOut(auth);toast('Déconnecté.','i')});
+
+const ctrs=[$('hdn'),$('fcn'),$('bnCartBadge')];
+function syncC(){const n=Cart.count();ctrs.forEach(el=>{if(el)el.textContent=n})}
+
+let promoCodes={};
+onValue(ref(db,'settings/promoCodes'),snap=>{promoCodes=snap.val()||{}});
+
+$('promoApply').addEventListener('click',()=>{
+  const code=$('promoInput').value.trim().toUpperCase();
+  const msg=$('promoMsg');
+  if(!code){msg.className='promo-msg err';msg.textContent='Entrez un code promo.';return}
+  const promo=promoCodes[code];
+  if(promo&&promo.active){
+    Cart.setPromo(promo.discount,code);
+    msg.className='promo-msg ok';msg.textContent=`✓ Code "${code}" appliqué — ${promo.discount}% de réduction !`;
+    renderCart();
+  }else{
+    Cart.setPromo(0,'');msg.className='promo-msg err';msg.textContent='Code promo invalide ou expiré.';
+    renderCart();
+  }
+});
+
+function renderCart(){
+  const body=$('cbody'),co=$('cobtn'),tv=$('ctval');
+  const items=Cart.all();syncC();
+  while(body.firstChild)body.removeChild(body.firstChild);
+  if(!items.length){
+    const e=document.createElement('div');e.className='cempty';
+    e.innerHTML='<i class="fas fa-shopping-bag"></i><p>Votre panier est vide</p>';
+    body.appendChild(e);co.disabled=true;
+    $('ctSub').textContent=fmt(0);$('ctval').textContent=fmt(0);
+    $('discRow').style.display='none';return;
+  }
+  co.disabled=!currentUser;
+  items.forEach(item=>{
+    const row=document.createElement('div');row.className='ci';
+    row.innerHTML=`<div><div class="cin">${item.name}</div><div class="cip">${fmt(item.price)} × ${item.qty}</div></div>`;
+    const rm=document.createElement('button');rm.className='cirm';rm.setAttribute('aria-label','Supprimer');
+    rm.innerHTML='<i class="fas fa-trash-can"></i>';
+    rm.addEventListener('click',()=>{Cart.remove(item.id);renderCart()});
+    row.appendChild(rm);body.appendChild(row);
+  });
+  $('ctSub').textContent=fmt(Cart.sub());
+  tv.textContent=fmt(Cart.total());
+  if(Cart.getDiscount()>0){
+    $('discRow').style.display='flex';
+    $('ctDisc').textContent=`-${fmt(Cart.sub()-Cart.total())} (${Cart.getDiscount()}%)`;
+  }else $('discRow').style.display='none';
+}
+
+function attachATC(){
+  document.querySelectorAll('.atc').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(!currentUser){openAuth();return}
+      const{id,name,price}=btn.dataset;
+      if(!id||!name||!price)return;
+      Cart.add(id,name,parseInt(price));syncC();toast(name+' ajouté !');
+      const orig=btn.innerHTML;btn.classList.add('added');btn.innerHTML='<i class="fas fa-check"></i> Ajouté !';
+      setTimeout(()=>{btn.classList.remove('added');btn.innerHTML=orig},1300);
+    });
+  });
+}
+
+const cov=$('cov'),cpanel=$('cpanel');
+window.oCart=()=>{renderCart();cov.classList.add('on');cpanel.classList.add('on');document.body.style.overflow='hidden'};
+const cCart=()=>{cov.classList.remove('on');cpanel.classList.remove('on');document.body.style.overflow=''};
+$('fcart').addEventListener('click',window.oCart);
+$('hcart').addEventListener('click',window.oCart);
+$('ccl').addEventListener('click',cCart);
+cov.addEventListener('click',cCart);
+
+// Paiement en ligne (si configuré) avec repli automatique sur WhatsApp direct
+$('cobtn').addEventListener('click',async()=>{
+  if(!currentUser){openAuth();return}
+  const items=Cart.all();if(!items.length)return;
+  let msg='Bonjour AfrikaYeelen, je souhaite commander :\n\n';
+  items.forEach(i=>{msg+=`- ${i.name} (${i.qty}×) : ${(i.price*i.qty).toLocaleString('fr-FR')} FCFA\n`});
+  if(Cart.getDiscount()>0)msg+=`\nCode promo : ${Cart.getCode()} (-${Cart.getDiscount()}%)`;
+  msg+=`\n\nTotal : ${fmt(Cart.total())}`;
+  const total=Cart.total();
+  const orderRef='AY-'+Date.now();
+  const desc=items.map(i=>i.name+' ×'+i.qty).join(', ');
+  // Enregistre la commande (en attente de paiement) + index pour le webhook
+  let orderKey=null;
+  try{
+    const ordersRef=ref(db,'orders/'+currentUser.uid);
+    const newOrderRef=push(ordersRef);
+    orderKey=newOrderRef.key;
+    await set(newOrderRef,{items,total,discount:Cart.getDiscount(),promoCode:Cart.getCode(),date:new Date().toISOString(),status:'pending',ref:orderRef});
+    await set(ref(db,'orders_index/'+orderRef),{uid:currentUser.uid,orderKey});
+  }catch(e){/* silencieux : ne bloque jamais la commande */}
+
+  // Tente le paiement en ligne si un agrégateur est configuré
+  const checkoutUrl=await createPaymentSession(orderRef,total,desc);
+  if(checkoutUrl){
+    window.location.href=checkoutUrl;
+    return;
+  }
+
+  // Repli : flux WhatsApp direct (comportement historique, inchangé si pas d'agrégateur configuré)
+  try{
+    const ptsSnap=await get(ref(db,'users/'+currentUser.uid+'/points'));
+    const curPts=ptsSnap.val()||0;
+    await update(ref(db,'users/'+currentUser.uid),{points:curPts+Math.floor(total/100)});
+  }catch(e){/* silencieux */}
+  const waNum=document.getElementById('footerWa')?.textContent?.replace(/\s|\+/g,'')||'22677691716';
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');
+});
+
+/* ══ RETOUR DE PAIEMENT (LomoPay redirige ici après paiement) ══
+   On ne fait JAMAIS confiance aux paramètres de l'URL. La vraie
+   confirmation vient du webhook (api/webhook.js) qui a déjà mis à jour
+   Firebase pendant que l'acheteur payait. On se contente donc de relire
+   Firebase — et on patiente un peu si le webhook n'est pas encore arrivé. */
+async function checkPaymentReturn(){
+  const params=new URLSearchParams(window.location.search);
+  if(!params.has('pay_ref'))return;
+  const payRef=params.get('pay_ref')||'';
+
+  // Nettoie l'URL tout de suite pour éviter un rafraîchissement qui rejoue le flux
+  window.history.replaceState({},'',window.location.pathname);
+
+  if(!currentUser){
+    alert('Connectez-vous pour voir la confirmation de votre paiement.');
+    return;
+  }
+
+  // Retrouve la commande via l'index (fiable même si créée sur un autre appareil/session)
+  let uid=currentUser.uid,orderKey=null;
+  try{
+    const idxSnap=await get(ref(db,'orders_index/'+payRef));
+    const idx=idxSnap.val();
+    if(idx){uid=idx.uid;orderKey=idx.orderKey}
+  }catch(e){/* on retombe sur la recherche locale ci-dessous */}
+  if(!orderKey){
+    try{
+      const ordersSnap=await get(ref(db,'orders/'+uid));
+      const orders=ordersSnap.val()||{};
+      const match=Object.entries(orders).find(([id,o])=>o.ref===payRef);
+      if(match)orderKey=match[0];
+    }catch(e){/* silencieux */}
+  }
+  if(!orderKey){
+    alert('Commande introuvable. Si vous avez payé, contactez-nous sur WhatsApp avec votre référence : '+payRef);
+    return;
+  }
+
+  // Attend la confirmation du webhook (jusqu'à ~25s), affiche un état d'attente pendant ce temps
+  $('paySuccessDesc').textContent='Vérification du paiement…';
+  $('paySuccessAmount').textContent='';
+  $('paymentSuccessOverlay').classList.add('show');
+
+  const order=await waitForOrderConfirmation(uid,orderKey);
+
+  if(!order||order.status!=='paid'){
+    $('paymentSuccessOverlay').classList.remove('show');
+    if(order&&order.status==='failed'){
+      alert('Le paiement a échoué ou a été annulé. Vous n\'avez pas été débité.');
+    }else{
+      alert('Confirmation du paiement en cours de traitement. Si vous avez été débité, votre commande sera validée sous peu — vous pouvez aussi nous écrire sur WhatsApp avec la référence : '+payRef);
+    }
+    return;
+  }
+
+  // Paiement confirmé (webhook) : on vide le panier et on propose la redirection WhatsApp
+  const payAmount=order.total;
+  const payDesc=(order.items||[]).map(i=>i.name+' ×'+i.qty).join(', ')||'votre commande';
+
+  $('paySuccessDesc').textContent=payDesc;
+  $('paySuccessAmount').textContent=payAmount?fmt(payAmount):'';
+
+  Cart.clearAll();renderCart();
+
+  const waNum=document.getElementById('footerWa')?.textContent?.replace(/\s|\+/g,'')||'22677691716';
+  const waMsg=`✅ *PAIEMENT CONFIRMÉ*\n\n🛒 Commande : ${payDesc}\n💰 Montant payé : ${payAmount} FCFA\n🔖 Référence : ${payRef}\n\nBonjour, je viens de payer avec succès. Merci de me livrer ma commande 🙏`;
+  const waUrl=`https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+  $('paySuccessBtnWA').href=waUrl;
+  setTimeout(()=>{window.location.href=waUrl},3000);
+}
+
+/* ══ CHATBOT IA — API Alinux ══ */
+const API_URL='https://ronald-api-v2.vercel.app/api/llama';
+let chatOpen=false;
+
+// Contexte dynamique — construit à partir des produits Firebase en temps réel
+function buildShopContext(){
+  const prods=Object.values(allProductsData).filter(p=>p.active!==false);
+  let prodList='';
+  if(prods.length){
+    prodList='\n\nProduits actuellement disponibles :\n'+prods.map(p=>{
+      let line=`- ${p.name} : ${Number(p.price).toLocaleString('fr-FR')} FCFA`;
+      if(p.unit)line+=` (${p.unit})`;
+      if(p.description)line+=` — ${p.description}`;
+      if(p.tags&&p.tags.length)line+=` [${p.tags.join(', ')}]`;
+      return line;
+    }).join('\n');
+  }else{
+    prodList='\n\n(Aucun produit disponible pour le moment.)';
+  }
+  return `Tu es l'assistant intelligent d'AfrikaYeelen, un studio créatif et digital basé à Bobo-Dioulasso (Burkina Faso).
+Nos domaines : Graphisme & Design (logos, affiches, badges), Documents professionnels (CV, lettres de motivation), Informatique & dépannage (écran bleu, Windows, Office, USB, sécurité), Formations (design, montage vidéo, CV), Services avancés (logiciels premium, VPN/VPS).${prodList}
+Contact : WhatsApp 77 69 17 16 / 73 66 91 04. Disponible de 4h à 15h (studio en plein air).
+Réponds toujours en français, de façon concise, chaleureuse et utile. Tu connais parfaitement le studio et tous ses services en temps réel.`;
+}
+
+window.tChat=()=>{
+  chatOpen=!chatOpen;
+  $('chatwin').classList.toggle('on',chatOpen);
+  if(chatOpen)$('chinput').focus();
+};
+
+function addMsg(txt,isBot){
+  const d=document.createElement('div');
+  d.className='msg '+(isBot?'mbot':'musr');
+  d.textContent=txt;
+  const msgs=$('cwmsgs');
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+async function sendMsg(){
+  const inp=$('chinput');
+  const val=inp.value.trim();
+  if(!val)return;
+  addMsg(val,false);inp.value='';
+  const msgs=$('cwmsgs');
+  const ty=document.createElement('div');ty.className='typing';
+  for(let i=0;i<3;i++){const s=document.createElement('span');ty.appendChild(s)}
+  msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+  try{
+    const res=await fetch(`${API_URL}?msg=${encodeURIComponent(buildShopContext()+'\n\nQuestion du client: '+val)}`);
+    const data=await res.json();
+    ty.remove();
+    const reply=data.ronald_reply||data.reply||data.message||'Je n\'ai pas pu répondre, réessayez.';
+    addMsg(reply,true);
+  }catch(e){
+    ty.remove();
+    addMsg('⚠️ Connexion IA indisponible. Contactez-nous sur WhatsApp : +226 03 99 64 69',true);
+  }
+}
+
+$('chatbtn').addEventListener('click',window.tChat);
+$('chsend').addEventListener('click',sendMsg);
+$('chinput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
+
+
+
+/* ══ DRAWER ══ */
+const dov=$('dov'),drw=$('drawer'),bur=$('burger');
+window.dClose=()=>{dov.classList.remove('on');drw.classList.remove('on');bur.classList.remove('x');document.body.style.overflow=''};
+bur.addEventListener('click',()=>{dov.classList.add('on');drw.classList.add('on');bur.classList.add('x');document.body.style.overflow='hidden'});
+dov.addEventListener('click',window.dClose);
+
+/* ══ BOTTOM NAV + PAGES ══ */
+$('bnCart').addEventListener('click',()=>window.oCart());
+const bnItems=Array.from(document.querySelectorAll('.bnitem[data-target]'));
+const pageEls=Array.from(document.querySelectorAll('.page[data-page]'));
+const PAGE_IDS=pageEls.map(p=>p.dataset.page);
+let currentPage='accueil';
+function setActiveBn(id){
+  bnItems.forEach(it=>it.classList.toggle('active',it.dataset.target===id));
+}
+const NO_HEADER_PAGES=['portfolio','produit-detail'];
+window.switchPage=function(id){
+  if(!PAGE_IDS.includes(id))return;
+  currentPage=id;
+  pageEls.forEach(p=>p.classList.toggle('active',p.dataset.page===id));
+  setActiveBn(id);
+  $('hdr').classList.toggle('hdr-hidden',NO_HEADER_PAGES.includes(id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.page.active .rv').forEach(el=>io.observe(el));
+};
+bnItems.forEach(it=>{
+  it.addEventListener('click',e=>{e.preventDefault();window.switchPage(it.dataset.target)});
+});
+// Intercepte tous les liens internes (#accueil, #produits, #contact…) pour naviguer en "page" plutôt que scroller
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a)return;
+  const id=a.getAttribute('href').slice(1);
+  if(PAGE_IDS.includes(id)){
+    e.preventDefault();
+    window.switchPage(id);
+    if(document.getElementById('drawer').classList.contains('on'))window.dClose();
+  }else if(id==='contact'){
+    // Le footer vit désormais uniquement dans la page Accueil
+    e.preventDefault();
+    window.switchPage('accueil');
+    if(document.getElementById('drawer').classList.contains('on'))window.dClose();
+    setTimeout(()=>{document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})},350);
+  }
+});
+setActiveBn('accueil');
+
+/* ══ SCROLL header ══ */
+window.addEventListener('scroll',()=>$('hdr').classList.toggle('scrolled',window.scrollY>40),{passive:true});
+/* ══ ESCAPE ══ */
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){cCart();window.dClose();if(chatOpen)window.tChat();closeAuth();if(currentDetId)window.closeProductPage();closeLightbox()}
+});
+
+renderCart();
+updateShopReviewUI();
+
+/* ══ CACHE / CHARGEMENT INSTANTANÉ (Service Worker) ══ */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{/* pas grave si indisponible (ex: fichier local sans https) */});
+  });
+}
+</script>
+</body>
+</html>
